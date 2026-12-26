@@ -128,14 +128,14 @@ export const LoginPage = () => {
         <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider text-center mb-3">
           Demo Test Credentials
         </p>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => handleQuickFill('admin', 'Admin@12345')}
             className="p-2 text-left bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 border border-slate-200 rounded-xl transition-colors cursor-pointer"
           >
             <span className="block text-xs font-bold text-slate-800">Super Admin</span>
-            <span className="block text-[10px] text-slate-500">admin / Admin@12345</span>
+            <span className="block text-[10px] text-slate-500 truncate">admin / Admin@12345</span>
           </button>
 
           <button
@@ -144,7 +144,7 @@ export const LoginPage = () => {
             className="p-2 text-left bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 border border-slate-200 rounded-xl transition-colors cursor-pointer"
           >
             <span className="block text-xs font-bold text-slate-800">Teacher</span>
-            <span className="block text-[10px] text-slate-500">teacher1 / Teacher@12345</span>
+            <span className="block text-[10px] text-slate-500 truncate">teacher1 / Teacher@12345</span>
           </button>
         </div>
       </div>

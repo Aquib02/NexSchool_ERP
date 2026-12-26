@@ -196,10 +196,10 @@ export const AIAnalyticsPage = () => {
         </div>
 
         {/* Tab switch */}
-        <div className="flex p-1 bg-slate-100 rounded-xl">
+        <div className="flex p-1 bg-slate-100 rounded-xl overflow-x-auto no-scrollbar max-w-full">
           <button
             onClick={() => setActiveTab('at-risk')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'at-risk' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -207,7 +207,7 @@ export const AIAnalyticsPage = () => {
           </button>
           <button
             onClick={() => setActiveTab('copilot')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'copilot' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -215,7 +215,7 @@ export const AIAnalyticsPage = () => {
           </button>
           <button
             onClick={() => setActiveTab('remarks')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'remarks' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -223,7 +223,7 @@ export const AIAnalyticsPage = () => {
           </button>
           <button
             onClick={() => setActiveTab('bot')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'bot' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -296,7 +296,7 @@ export const AIAnalyticsPage = () => {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-xs min-w-[750px]">
                 <thead>
                   <tr className="border-b border-slate-100 text-slate-400 uppercase tracking-wider text-[10px]">
                     <th className="pb-2">Student Name</th>
@@ -527,7 +527,7 @@ export const AIAnalyticsPage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="text-xs font-semibold text-slate-600 block mb-1">Student Name</label>
               <input

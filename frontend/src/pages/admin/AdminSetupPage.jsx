@@ -888,7 +888,7 @@ export const AdminSetupPage = () => {
       </div>
 
       {/* Tabs Bar */}
-      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-px">
+      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto no-scrollbar pb-px">
         {[
           { id: 'classes', label: 'Classes & Sections', icon: Layers },
           { id: 'sessions', label: 'Academic Sessions', icon: Calendar },
@@ -901,7 +901,7 @@ export const AdminSetupPage = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
                   ? 'border-indigo-600 text-indigo-600 bg-indigo-50/50'
                   : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
@@ -921,18 +921,18 @@ export const AdminSetupPage = () => {
           {/* TAB 1: CLASSES & SECTIONS */}
           {activeTab === 'classes' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="text-base font-bold text-slate-800">Classes & Assigned Sections</h3>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Click any class card to configure its sections, subjects, textbooks, class teacher, and campus floor.
                   </p>
                 </div>
-                <div className="flex gap-2">
-                  <Button variant="primary" size="sm" icon={Plus} onClick={() => handleOpenClassConfig(null)}>
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <Button variant="primary" size="sm" icon={Plus} className="flex-1 sm:flex-initial justify-center" onClick={() => handleOpenClassConfig(null)}>
                     Add Class
                   </Button>
-                  <Button variant="outline" size="sm" icon={Plus} onClick={() => setModalType('section')}>
+                  <Button variant="outline" size="sm" icon={Plus} className="flex-1 sm:flex-initial justify-center" onClick={() => setModalType('section')}>
                     Add Section
                   </Button>
                 </div>
@@ -1260,7 +1260,7 @@ export const AdminSetupPage = () => {
         ) : (
           <form onSubmit={handleSaveComprehensiveClass} className="space-y-5">
             {/* Modal Internal Navigation Tabs */}
-            <div className="flex items-center gap-1 border-b border-slate-200 -mt-2 pb-px overflow-x-auto">
+            <div className="flex items-center gap-1 border-b border-slate-200 -mt-2 pb-px overflow-x-auto no-scrollbar">
               {[
                 { id: 'overview', label: '1. Class & Location', icon: Building2 },
                 { id: 'sections', label: `2. Sections (${comprehensiveForm.sections.length})`, icon: Layers },
@@ -1274,7 +1274,7 @@ export const AdminSetupPage = () => {
                     key={tab.id}
                     type="button"
                     onClick={() => setClassModalTab(tab.id)}
-                    className={`flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-t-xl border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-t-xl border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'border-indigo-600 text-indigo-600 bg-indigo-50/60'
                         : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
@@ -1424,7 +1424,7 @@ export const AdminSetupPage = () => {
             {/* TAB 2: SECTIONS CONFIGURATION */}
             {classModalTab === 'sections' && (
               <div className="space-y-3 text-xs">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div>
                     <h4 className="font-bold text-slate-800">Class Sections ({comprehensiveForm.sections.length})</h4>
                     <p className="text-slate-500 text-[11px]">
@@ -1435,6 +1435,7 @@ export const AdminSetupPage = () => {
                     type="button"
                     variant="outline"
                     size="sm"
+                    className="w-full sm:w-auto"
                     icon={Plus}
                     onClick={handleAddSectionRow}
                   >
@@ -1865,13 +1866,13 @@ export const AdminSetupPage = () => {
             )}
 
             {/* Modal Bottom Action Controls */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <div>
                 {comprehensiveForm._id && (
                   <Button
                     type="button"
                     variant="outline"
-                    className="text-rose-600 border-rose-200 hover:bg-rose-50"
+                    className="w-full sm:w-auto text-rose-600 border-rose-200 hover:bg-rose-50"
                     icon={Trash2}
                     onClick={() => handleDeleteClass(comprehensiveForm._id)}
                   >
@@ -1879,10 +1880,11 @@ export const AdminSetupPage = () => {
                   </Button>
                 )}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col-reverse sm:flex-row items-center gap-2">
                 <Button
                   type="button"
                   variant="secondary"
+                  className="w-full sm:w-auto"
                   onClick={() => setIsClassModalOpen(false)}
                 >
                   Cancel
@@ -1890,6 +1892,7 @@ export const AdminSetupPage = () => {
                 <Button
                   type="submit"
                   variant="primary"
+                  className="w-full sm:w-auto"
                   icon={CheckCircle2}
                   disabled={isSavingClass}
                 >
@@ -2028,9 +2031,9 @@ export const AdminSetupPage = () => {
               className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"
             />
           </div>
-          <div className="pt-2 flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setModalType(null)}>Cancel</Button>
-            <Button type="submit" variant="primary">Save Section</Button>
+          <div className="pt-2 flex flex-col-reverse sm:flex-row justify-end gap-2">
+            <Button variant="secondary" className="w-full sm:w-auto" onClick={() => setModalType(null)}>Cancel</Button>
+            <Button type="submit" variant="primary" className="w-full sm:w-auto">Save Section</Button>
           </div>
         </form>
       </Modal>
@@ -2074,7 +2077,7 @@ export const AdminSetupPage = () => {
               className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl uppercase"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
               <label className="block font-semibold mb-1">Total Marks</label>
               <input
@@ -2094,9 +2097,9 @@ export const AdminSetupPage = () => {
               />
             </div>
           </div>
-          <div className="pt-2 flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setModalType(null)}>Cancel</Button>
-            <Button type="submit" variant="primary">Save Subject</Button>
+          <div className="pt-2 flex flex-col-reverse sm:flex-row justify-end gap-2">
+            <Button variant="secondary" className="w-full sm:w-auto" onClick={() => setModalType(null)}>Cancel</Button>
+            <Button type="submit" variant="primary" className="w-full sm:w-auto">Save Subject</Button>
           </div>
         </form>
       </Modal>
@@ -2117,7 +2120,7 @@ export const AdminSetupPage = () => {
             <span className="text-[11px] text-slate-400 mt-0.5 block">Format: YYYY-YYYY (e.g., 2024-2025 for past records)</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-semibold text-slate-700 mb-1">Start Date *</label>
               <input
@@ -2166,9 +2169,9 @@ export const AdminSetupPage = () => {
             </label>
           </div>
 
-          <div className="pt-3 flex justify-end gap-2 border-t border-slate-100">
-            <Button variant="secondary" onClick={() => setModalType(null)}>Cancel</Button>
-            <Button type="submit" variant="primary">Save Academic Session</Button>
+          <div className="pt-3 flex flex-col-reverse sm:flex-row justify-end gap-2 border-t border-slate-100">
+            <Button variant="secondary" className="w-full sm:w-auto" onClick={() => setModalType(null)}>Cancel</Button>
+            <Button type="submit" variant="primary" className="w-full sm:w-auto">Save Academic Session</Button>
           </div>
         </form>
       </Modal>
@@ -2210,9 +2213,9 @@ export const AdminSetupPage = () => {
               Pin notice to top of board
             </label>
           </div>
-          <div className="pt-2 flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setModalType(null)}>Cancel</Button>
-            <Button type="submit" variant="primary">Publish Now</Button>
+          <div className="pt-2 flex flex-col-reverse sm:flex-row justify-end gap-2">
+            <Button variant="secondary" className="w-full sm:w-auto" onClick={() => setModalType(null)}>Cancel</Button>
+            <Button type="submit" variant="primary" className="w-full sm:w-auto">Publish Now</Button>
           </div>
         </form>
       </Modal>

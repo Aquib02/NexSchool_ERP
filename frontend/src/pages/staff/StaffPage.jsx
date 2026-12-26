@@ -467,7 +467,7 @@ export const StaffPage = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-200 gap-2 overflow-x-auto">
+      <div className="flex border-b border-slate-200 gap-2 overflow-x-auto no-scrollbar pb-px">
         {[
           { id: 'directory', label: 'Employee Directory', icon: Users },
           { id: 'departments', label: 'Departments & Roles', icon: Building2 },
@@ -480,7 +480,7 @@ export const StaffPage = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
                   ? 'border-indigo-600 text-indigo-600'
                   : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -550,7 +550,7 @@ export const StaffPage = () => {
 
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+              <table className="w-full text-left border-collapse text-sm min-w-[850px]">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3.5 px-4">Employee ID</th>
@@ -646,7 +646,7 @@ export const StaffPage = () => {
 
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+              <table className="w-full text-left border-collapse text-sm min-w-[800px]">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3.5 px-4">Employee</th>
@@ -774,7 +774,7 @@ export const StaffPage = () => {
 
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+              <table className="w-full text-left border-collapse text-sm min-w-[850px]">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3.5 px-4">Payslip #</th>
@@ -971,7 +971,7 @@ export const StaffPage = () => {
         title="Register New School Employee"
       >
         <form onSubmit={handleCreateEmployee} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">First Name *</label>
               <input
@@ -994,7 +994,7 @@ export const StaffPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Work Email *</label>
               <input
@@ -1017,7 +1017,7 @@ export const StaffPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Gender *</label>
               <select
@@ -1075,7 +1075,7 @@ export const StaffPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-xs font-semibold text-slate-600">Department *</label>
@@ -1162,7 +1162,7 @@ export const StaffPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Basic Salary ($) *</label>
               <input
@@ -1197,7 +1197,7 @@ export const StaffPage = () => {
             <p className="text-[11px] text-slate-500">
               A login user account is automatically created. Default password is <strong className="text-indigo-700 font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">FirstName@12345</strong> (e.g. Rahul@12345).
             </p>
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div>
                 <label className="block text-[11px] font-semibold text-slate-700 mb-1">Custom User ID (Optional)</label>
                 <input
@@ -1246,7 +1246,7 @@ export const StaffPage = () => {
             <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">
               Personal Information
             </h4>
-            <div className="grid grid-cols-2 gap-3 mb-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">First Name *</label>
                 <input
@@ -1269,7 +1269,7 @@ export const StaffPage = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 mb-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">Mobile No *</label>
                 <input
@@ -1325,7 +1325,7 @@ export const StaffPage = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">Gender *</label>
                 <select
@@ -1356,7 +1356,7 @@ export const StaffPage = () => {
             <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">
               Employment & Designation
             </h4>
-            <div className="grid grid-cols-2 gap-3 mb-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">Department *</label>
                 <select
@@ -1409,7 +1409,7 @@ export const StaffPage = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 mb-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">Employment Type</label>
                 <select
@@ -1450,7 +1450,7 @@ export const StaffPage = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">Qualification</label>
                 <input
@@ -1479,7 +1479,7 @@ export const StaffPage = () => {
             <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">
               Address & Emergency Details
             </h4>
-            <div className="grid grid-cols-2 gap-3 mb-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">Street Address</label>
                 <input
@@ -1502,7 +1502,7 @@ export const StaffPage = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">State</label>
                 <input
@@ -1573,7 +1573,7 @@ export const StaffPage = () => {
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Start Date *</label>
               <input

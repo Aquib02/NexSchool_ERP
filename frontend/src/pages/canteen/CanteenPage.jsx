@@ -278,10 +278,10 @@ export const CanteenPage = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-slate-200">
+      <div className="flex border-b border-slate-200 overflow-x-auto no-scrollbar pb-px">
         <button
           onClick={() => setActiveTab('pos')}
-          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
             activeTab === 'pos'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -292,7 +292,7 @@ export const CanteenPage = () => {
         </button>
         <button
           onClick={() => setActiveTab('menu')}
-          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
             activeTab === 'menu'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -303,7 +303,7 @@ export const CanteenPage = () => {
         </button>
         <button
           onClick={() => setActiveTab('transactions')}
-          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
             activeTab === 'transactions'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -419,7 +419,7 @@ export const CanteenPage = () => {
 
               {/* Customer Selector */}
               <div className="py-3 border-b border-slate-100 space-y-2">
-                <div className="flex gap-4 text-xs font-semibold text-slate-700">
+                <div className="flex flex-wrap gap-3 sm:gap-4 text-xs font-semibold text-slate-700">
                   <label className="flex items-center gap-1.5 cursor-pointer">
                     <input
                       type="radio"
@@ -563,7 +563,7 @@ export const CanteenPage = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-600">
+            <table className="w-full text-left text-sm text-slate-600 min-w-[750px]">
               <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500 border-b border-slate-200">
                 <tr>
                   <th className="px-4 py-3">Code & Name</th>
@@ -626,7 +626,7 @@ export const CanteenPage = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-600">
+            <table className="w-full text-left text-sm text-slate-600 min-w-[800px]">
               <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500 border-b border-slate-200">
                 <tr>
                   <th className="px-4 py-3">Order #</th>
@@ -702,7 +702,7 @@ export const CanteenPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Category</label>
               <select
@@ -732,7 +732,7 @@ export const CanteenPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Stock Quantity</label>
               <input

@@ -324,6 +324,7 @@ export const AuditLogsPage = () => {
             variant="secondary"
             size="sm"
             icon={RefreshCw}
+            className="flex-1 sm:flex-initial"
             onClick={() => {
               loadLogs();
               loadStats();
@@ -337,6 +338,7 @@ export const AuditLogsPage = () => {
             variant="secondary"
             size="sm"
             icon={Download}
+            className="flex-1 sm:flex-initial"
             onClick={handleExportCsv}
           >
             Export CSV
@@ -346,6 +348,7 @@ export const AuditLogsPage = () => {
             variant="outline"
             size="sm"
             icon={FileText}
+            className="flex-1 sm:flex-initial"
             onClick={handleExportJson}
           >
             Export JSON
@@ -355,6 +358,7 @@ export const AuditLogsPage = () => {
             variant="primary"
             size="sm"
             icon={Printer}
+            className="w-full sm:w-auto"
             onClick={handlePrintAudit}
           >
             Print Audit Report
@@ -621,7 +625,7 @@ export const AuditLogsPage = () => {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full min-w-[900px] text-left border-collapse text-xs">
               <thead className="bg-slate-100/80 text-[11px] font-bold text-slate-700 uppercase border-b border-slate-200">
                 <tr>
                   <th className="py-2.5 px-3 whitespace-nowrap">Timestamp</th>

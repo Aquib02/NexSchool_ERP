@@ -206,10 +206,10 @@ export const CommunicationPage = () => {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex p-1 bg-slate-100 rounded-xl">
+        <div className="flex p-1 bg-slate-100 rounded-xl overflow-x-auto no-scrollbar max-w-full">
           <button
             onClick={() => setActiveTab('messaging')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'messaging' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -217,7 +217,7 @@ export const CommunicationPage = () => {
           </button>
           <button
             onClick={() => setActiveTab('ptm')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'ptm' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -225,7 +225,7 @@ export const CommunicationPage = () => {
           </button>
           <button
             onClick={() => setActiveTab('chat')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'chat' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -372,7 +372,7 @@ export const CommunicationPage = () => {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-xs min-w-[700px]">
                 <thead>
                   <tr className="border-b border-slate-100 text-slate-400 uppercase tracking-wider text-[10px]">
                     <th className="pb-2">Channel</th>
@@ -525,7 +525,7 @@ export const CommunicationPage = () => {
                       className="w-full text-xs p-2.5 rounded-xl border border-slate-200"
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="text-xs font-medium text-slate-600 block mb-1">Start Time</label>
                       <input
@@ -610,14 +610,14 @@ export const CommunicationPage = () => {
       {activeTab === 'chat' && (
         <div className="bg-white rounded-2xl border border-slate-200 shadow-xs grid grid-cols-1 md:grid-cols-4 min-h-[500px]">
           {/* Channel List */}
-          <div className="md:col-span-1 border-r border-slate-200 p-4 space-y-3">
+          <div className="md:col-span-1 border-b md:border-b-0 md:border-r border-slate-200 p-4 space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Communication Channels</h3>
-            <div className="space-y-1">
+            <div className="flex md:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
               {['GENERAL', 'FACULTY', 'CLASS-10A', 'PARENT-COUNCIL'].map((ch) => (
                 <button
                   key={ch}
                   onClick={() => setSelectedChannel(ch)}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors ${
+                  className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 whitespace-nowrap shrink-0 md:w-full transition-colors ${
                     selectedChannel === ch ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50'
                   }`}
                 >

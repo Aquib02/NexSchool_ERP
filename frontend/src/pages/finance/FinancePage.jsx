@@ -620,7 +620,7 @@ export const FinancePage = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-slate-200 gap-2 overflow-x-auto pb-px">
+      <div className="flex border-b border-slate-200 gap-2 overflow-x-auto no-scrollbar pb-px">
         {[
           { id: 'overview', label: 'Financial Overview', icon: PieChart },
           { id: 'invoices', label: 'Student Invoices', icon: FileText },
@@ -635,7 +635,7 @@ export const FinancePage = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
                   ? 'border-indigo-600 text-indigo-600'
                   : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
@@ -873,7 +873,7 @@ export const FinancePage = () => {
           {/* Invoices Table */}
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+              <table className="w-full text-left border-collapse text-sm min-w-[800px]">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3.5 px-4">Invoice #</th>
@@ -1073,7 +1073,7 @@ export const FinancePage = () => {
       {!loading && activeTab === 'payments' && (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
+            <table className="w-full text-left border-collapse text-sm min-w-[800px]">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   <th className="py-3.5 px-4">Receipt / Payment #</th>
@@ -1154,7 +1154,7 @@ export const FinancePage = () => {
 
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+              <table className="w-full text-left border-collapse text-sm min-w-[800px]">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3.5 px-4">Student & Class</th>
@@ -1279,7 +1279,7 @@ export const FinancePage = () => {
 
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+              <table className="w-full text-left border-collapse text-sm min-w-[750px]">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3.5 px-4">Title & Vendor</th>
@@ -1377,7 +1377,7 @@ export const FinancePage = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">
                   Payment Mode *
@@ -1458,22 +1458,22 @@ export const FinancePage = () => {
               </div>
 
               {/* Receipt & Student Metadata Grid */}
-              <div className="grid grid-cols-2 gap-4 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="text-slate-400 block">Receipt Number</span>
                   <span className="font-mono font-bold text-slate-800 text-sm">
                     {activeReceipt.receiptNumber}
                   </span>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <span className="text-slate-400 block">Date of Issue</span>
                   <span className="font-semibold text-slate-800">
                     {new Date(activeReceipt.receiptDate).toLocaleString()}
                   </span>
                 </div>
 
-                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100 col-span-2">
-                  <div className="grid grid-cols-2 gap-2">
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100 col-span-1 sm:col-span-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                       <span className="text-slate-400 block">Student Name</span>
                       <span className="font-bold text-slate-900 text-sm">
@@ -1586,22 +1586,22 @@ export const FinancePage = () => {
               </div>
 
               {/* Invoice & Student Metadata Grid */}
-              <div className="grid grid-cols-2 gap-4 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="text-slate-400 block">Invoice Number</span>
                   <span className="font-mono font-bold text-indigo-700 text-sm">
                     {activeInvoice.invoiceNumber}
                   </span>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <span className="text-slate-400 block">Billing Date</span>
                   <span className="font-semibold text-slate-800">
                     {activeInvoice.createdAt ? new Date(activeInvoice.createdAt).toLocaleDateString() : new Date().toLocaleDateString()}
                   </span>
                 </div>
 
-                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-100 col-span-2">
-                  <div className="grid grid-cols-2 gap-3">
+                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-100 col-span-1 sm:col-span-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <span className="text-slate-400 block text-[11px]">Billed Student</span>
                       <span className="font-bold text-slate-900 text-sm">
@@ -1611,7 +1611,7 @@ export const FinancePage = () => {
                         Adm #: {activeInvoice.studentId?.admissionNumber || activeInvoice.studentId?.studentId || 'N/A'}
                       </span>
                     </div>
-                    <div className="text-right">
+                    <div className="sm:text-right">
                       <span className="text-slate-400 block text-[11px]">Class Placement</span>
                       <span className="font-bold text-slate-900">
                         {activeInvoice.studentId?.classId?.name || 'Class'} {activeInvoice.studentId?.sectionId?.name ? `(${activeInvoice.studentId?.sectionId?.name})` : ''}
@@ -1787,7 +1787,7 @@ export const FinancePage = () => {
         title="Create Class Fee Structure"
       >
         <form onSubmit={handleCreateFeeStructure} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">
                 Structure Name *
@@ -1822,7 +1822,7 @@ export const FinancePage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Due Date</label>
               <input
@@ -2022,7 +2022,7 @@ export const FinancePage = () => {
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Billing Scope
               </label>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setGenerateInvoiceForm((prev) => ({ ...prev, targetScope: 'class', studentId: '' }))}
@@ -2221,7 +2221,7 @@ export const FinancePage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">
                 Category *
@@ -2266,7 +2266,7 @@ export const FinancePage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">
                 Payment Mode

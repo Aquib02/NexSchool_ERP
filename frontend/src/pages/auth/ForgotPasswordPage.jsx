@@ -237,7 +237,7 @@ export const ForgotPasswordPage = () => {
             Verify OTP & Reset Password
           </Button>
 
-          <div className="flex items-center justify-between pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2 text-center sm:text-left">
             <button
               type="button"
               onClick={() => setStep(1)}
@@ -249,7 +249,7 @@ export const ForgotPasswordPage = () => {
               type="button"
               onClick={handleResend}
               disabled={isLoading}
-              className="inline-flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-700 font-semibold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 text-xs text-indigo-600 hover:text-indigo-700 font-semibold cursor-pointer"
             >
               <RefreshCw className="w-3 h-3" /> Resend Code
             </button>

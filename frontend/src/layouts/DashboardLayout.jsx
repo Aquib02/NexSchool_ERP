@@ -38,11 +38,11 @@ export const DashboardLayout = () => {
           onChangePasswordClick={() => setIsChangePasswordOpen(true)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl 2xl:max-w-[1720px] w-full mx-auto">
           <Outlet />
         </main>
 
-        <footer className="py-4 px-8 border-t border-slate-200/60 text-center text-xs text-slate-400 bg-white">
+        <footer className="py-3.5 px-4 sm:px-8 border-t border-slate-200/60 text-center text-[11px] sm:text-xs text-slate-400 bg-white">
           <span>&copy; {new Date().getFullYear()} NexSchool ERP. Enterprise School Management Platform.</span>
         </footer>
       </div>

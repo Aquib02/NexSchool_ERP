@@ -189,7 +189,7 @@ export const ParentsPage = () => {
       )}
 
       {/* Pagination */}
-      <div className="p-4 bg-white rounded-2xl border border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+      <div className="p-4 bg-white rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
         <span>
           Showing {(pagination.page - 1) * pagination.limit + 1} to{' '}
           {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} parents
@@ -220,7 +220,7 @@ export const ParentsPage = () => {
       {/* CREATE PARENT MODAL */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Register Parent Profile">
         <form onSubmit={handleCreateParent} className="space-y-3 text-xs">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-semibold mb-1">Father's Name *</label>
               <input
@@ -243,7 +243,7 @@ export const ParentsPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-semibold mb-1">Mother's Name</label>
               <input
@@ -284,9 +284,9 @@ export const ParentsPage = () => {
             />
           </div>
 
-          <div className="pt-2 flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setIsModalOpen(false)}>Cancel</Button>
-            <Button type="submit" variant="primary">Create Parent Profile</Button>
+          <div className="pt-2 flex flex-col-reverse sm:flex-row justify-end gap-2">
+            <Button variant="secondary" className="w-full sm:w-auto" onClick={() => setIsModalOpen(false)}>Cancel</Button>
+            <Button type="submit" variant="primary" className="w-full sm:w-auto">Create Parent Profile</Button>
           </div>
         </form>
       </Modal>

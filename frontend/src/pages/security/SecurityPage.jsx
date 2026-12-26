@@ -238,7 +238,7 @@ export const SecurityPage = () => {
             Visitor passes, student early exits, verified parent escorts, and security incident tracking.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" onClick={() => setIsGatePassModalOpen(true)}>
             <FileBadge className="w-4 h-4 mr-1.5" />
             Student Gate Pass
@@ -294,10 +294,10 @@ export const SecurityPage = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-200">
+      <div className="flex border-b border-slate-200 overflow-x-auto no-scrollbar pb-px">
         <button
           onClick={() => setActiveTab('visitors')}
-          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
             activeTab === 'visitors'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -308,7 +308,7 @@ export const SecurityPage = () => {
         </button>
         <button
           onClick={() => setActiveTab('gatepasses')}
-          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
             activeTab === 'gatepasses'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -319,7 +319,7 @@ export const SecurityPage = () => {
         </button>
         <button
           onClick={() => setActiveTab('incidents')}
-          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
             activeTab === 'incidents'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -365,7 +365,7 @@ export const SecurityPage = () => {
             />
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm text-slate-600">
+              <table className="w-full text-left text-sm text-slate-600 min-w-[800px]">
                 <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500 border-b border-slate-200">
                   <tr>
                     <th className="px-4 py-3">Pass #</th>
@@ -464,7 +464,7 @@ export const SecurityPage = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-600">
+            <table className="w-full text-left text-sm text-slate-600 min-w-[750px]">
               <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500 border-b border-slate-200">
                 <tr>
                   <th className="px-4 py-3">Pass #</th>
@@ -580,7 +580,7 @@ export const SecurityPage = () => {
         title="Issue Campus Visitor Pass"
       >
         <form onSubmit={handleCreateVisitor} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Visitor Name *</label>
               <input
@@ -603,7 +603,7 @@ export const SecurityPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">ID Proof Type</label>
               <select
@@ -644,7 +644,7 @@ export const SecurityPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Vehicle Number</label>
               <input
@@ -713,7 +713,7 @@ export const SecurityPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">
                 Accompanied By (Escort Name)
@@ -776,7 +776,7 @@ export const SecurityPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Incident Type</label>
               <select

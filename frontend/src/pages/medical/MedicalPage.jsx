@@ -336,10 +336,10 @@ export const MedicalPage = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-slate-200">
+      <div className="flex border-b border-slate-200 overflow-x-auto no-scrollbar pb-px">
         <button
           onClick={() => setActiveTab('visits')}
-          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'visits'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -350,7 +350,7 @@ export const MedicalPage = () => {
         </button>
         <button
           onClick={() => setActiveTab('records')}
-          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'records'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -361,7 +361,7 @@ export const MedicalPage = () => {
         </button>
         <button
           onClick={() => setActiveTab('inventory')}
-          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`px-4 py-3 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'inventory'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -410,7 +410,7 @@ export const MedicalPage = () => {
             />
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm text-slate-600">
+              <table className="w-full text-left text-sm text-slate-600 min-w-[800px]">
                 <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500 border-b border-slate-200">
                   <tr>
                     <th className="px-4 py-3">Visit #</th>
@@ -616,10 +616,10 @@ export const MedicalPage = () => {
                       </div>
 
                       {/* Physical & Chronic Details */}
-                      <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl">
+                      <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl">
                         <div>Height: {rec.heightCm ? `${rec.heightCm} cm` : 'N/A'}</div>
                         <div>Weight: {rec.weightKg ? `${rec.weightKg} kg` : 'N/A'}</div>
-                        <div className="col-span-2">
+                        <div className="col-span-1 sm:col-span-2">
                           Conditions: {rec.chronicConditions?.join(', ') || 'None'}
                         </div>
                       </div>
@@ -652,7 +652,7 @@ export const MedicalPage = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-600">
+            <table className="w-full text-left text-sm text-slate-600 min-w-[700px]">
               <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500 border-b border-slate-200">
                 <tr>
                   <th className="px-4 py-3">Medicine / Item</th>
@@ -769,7 +769,7 @@ export const MedicalPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Administer Medicine</label>
               <input
@@ -792,7 +792,7 @@ export const MedicalPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Temperature (°C)</label>
               <input
@@ -872,7 +872,7 @@ export const MedicalPage = () => {
             </select>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Blood Group</label>
               <select
@@ -909,7 +909,7 @@ export const MedicalPage = () => {
 
           <div className="border-t border-slate-100 pt-3">
             <p className="text-xs font-bold text-rose-600 uppercase mb-2">Allergy Alert Details</p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs text-slate-600 mb-1">Allergen</label>
                 <input
@@ -978,7 +978,7 @@ export const MedicalPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Category</label>
               <select
@@ -1008,7 +1008,7 @@ export const MedicalPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Expiry Date *</label>
               <input

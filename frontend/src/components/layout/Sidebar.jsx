@@ -29,12 +29,25 @@ import {
   Award,
   Brain,
   Layers,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 
 export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSidebar }) => {
   const { user, hasPermission, hasRole } = useAuth();
   const location = useLocation();
+
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+
+  useEffect(() => {
+    const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const effectiveCollapsed = isDesktop && isCollapsed;
 
   const isStudent = user?.role?.name === 'STUDENT';
   const isParent = user?.role?.name === 'PARENT';
@@ -296,7 +309,7 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
       <aside
         className={`fixed top-0 left-0 bottom-0 z-40 bg-slate-900 text-white flex flex-col transition-all duration-300 ease-in-out border-r border-slate-800 ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-        } ${isCollapsed ? 'w-20' : 'w-64'}`}
+        } ${effectiveCollapsed ? 'w-20' : 'w-72 max-w-[85vw] lg:w-64'}`}
       >
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-4 border-b border-slate-800 shrink-0">
@@ -304,7 +317,7 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center shrink-0 shadow-md shadow-indigo-900/40">
               <School className="w-5 h-5 text-white" />
             </div>
-            {!isCollapsed && (
+            {!effectiveCollapsed && (
               <div className="flex flex-col truncate">
                 <span className="font-bold text-base tracking-tight text-white">NexSchool ERP</span>
                 <span className="text-[10px] uppercase font-semibold tracking-wider text-indigo-400">
@@ -317,14 +330,23 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
           <button
             onClick={toggleCollapse}
             className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-            title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+            title={effectiveCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           >
-            {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            {effectiveCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+          </button>
+          {/* Close button on mobile */}
+          <button
+            onClick={closeMobileSidebar}
+            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            title="Close menu"
+            aria-label="Close menu"
+          >
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* User Snapshot Bar */}
-        {!isCollapsed && (
+        {!effectiveCollapsed && (
           <div className="p-3 mx-3 my-3 bg-slate-800/60 rounded-xl border border-slate-800/80 flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 font-semibold flex items-center justify-center text-sm">
               {user?.username?.substring(0, 2).toUpperCase() || 'U'}
@@ -341,7 +363,7 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
         {/* Navigation Items (Modules & Sub-Modules Tree) */}
         <nav
           className={`flex-1 px-3 py-2 space-y-1 ${
-            isCollapsed ? 'overflow-visible' : 'overflow-y-auto'
+            effectiveCollapsed ? 'overflow-visible' : 'overflow-y-auto'
           }`}
         >
           {navigationGroups.map((group) => {
@@ -356,7 +378,7 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
                   <NavLink
                     to={group.path}
                     onClick={closeMobileSidebar}
-                    title={isCollapsed ? group.name : undefined}
+                    title={effectiveCollapsed ? group.name : undefined}
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors ${
                       isActive
                         ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-900/40 font-semibold'
@@ -364,11 +386,11 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
                     }`}
                   >
                     <Icon className="w-5 h-5 shrink-0" />
-                    {!isCollapsed && <span className="truncate">{group.name}</span>}
+                    {!effectiveCollapsed && <span className="truncate">{group.name}</span>}
                   </NavLink>
 
                   {/* Compact tooltip on hover */}
-                  {isCollapsed && (
+                  {effectiveCollapsed && (
                     <div className="hidden group-hover:flex absolute left-full top-1/2 -translate-y-1/2 ml-2.5 z-50 bg-slate-900 border border-slate-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg whitespace-nowrap shadow-xl">
                       {group.name}
                     </div>
@@ -393,7 +415,7 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
                 <button
                   type="button"
                   onClick={() => {
-                    if (isCollapsed) {
+                    if (effectiveCollapsed) {
                       toggleCollapse();
                       setOpenModules((prev) => ({ ...prev, [group.id]: true }));
                     } else {
@@ -405,7 +427,7 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
                       ? 'bg-slate-800/90 text-indigo-300 font-semibold border border-indigo-500/30'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
-                  title={isCollapsed ? `${group.name} (${visibleSubs.length} sub-modules)` : undefined}
+                  title={effectiveCollapsed ? `${group.name} (${visibleSubs.length} sub-modules)` : undefined}
                 >
                   <div className="flex items-center gap-3 truncate">
                     <Icon
@@ -413,12 +435,12 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
                         hasActiveChild ? 'text-indigo-400' : 'text-slate-400'
                       }`}
                     />
-                    {!isCollapsed && (
+                    {!effectiveCollapsed && (
                       <span className="truncate text-left">{group.name}</span>
                     )}
                   </div>
 
-                  {!isCollapsed && (
+                  {!effectiveCollapsed && (
                     <div className="flex items-center gap-1.5 shrink-0 ml-2">
                       <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 font-mono font-medium">
                         {visibleSubs.length}
@@ -433,7 +455,7 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
                 </button>
 
                 {/* Sub-Modules Accordion List (Expanded Sidebar) */}
-                {!isCollapsed && isGroupOpen && (
+                {!effectiveCollapsed && isGroupOpen && (
                   <div className="pl-3 pr-1 py-1 space-y-0.5 border-l-2 border-indigo-500/30 ml-5 my-1 transition-all">
                     {visibleSubs.map((sub) => {
                       const SubIcon = sub.icon;
@@ -460,7 +482,7 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
                 )}
 
                 {/* Compact Mode Hover Flyout Menu */}
-                {isCollapsed && (
+                {effectiveCollapsed && (
                   <div className="hidden group-hover:block absolute left-full top-0 ml-2 w-56 bg-slate-900 border border-slate-700/90 rounded-2xl p-2.5 shadow-2xl z-50 pointer-events-auto">
                     <div className="px-2 py-1.5 border-b border-slate-800 mb-1.5">
                       <div className="flex items-center gap-2">
@@ -505,7 +527,7 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
         </nav>
 
         {/* Footer Info */}
-        {!isCollapsed && (
+        {!effectiveCollapsed && (
           <div className="p-3 border-t border-slate-800 text-[11px] text-slate-500 flex justify-between items-center shrink-0">
             <span>Session: 2025-2026</span>
             <span className="text-emerald-400 flex items-center gap-1 font-medium">
