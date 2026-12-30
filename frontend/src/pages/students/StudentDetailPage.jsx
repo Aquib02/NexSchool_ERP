@@ -494,13 +494,13 @@ export const StudentDetailPage = () => {
                       <span className="text-slate-500 font-medium">Login Username:</span>
                       <div className="flex items-center gap-1.5">
                         <span className="font-mono font-bold text-emerald-700">
-                          {credentials?.parentCredentials?.username || (student.parentId?.fatherName || 'parent').split(' ')[0].toLowerCase()}
+                          {credentials?.parentCredentials?.username || student.parentId?.parentId?.toLowerCase() || (student.parentId?.fatherName || 'parent').split(' ')[0].toLowerCase()}
                         </span>
                         <button
                           type="button"
                           onClick={() =>
                             handleCopy(
-                              credentials?.parentCredentials?.username || (student.parentId?.fatherName || 'parent').split(' ')[0].toLowerCase(),
+                              credentials?.parentCredentials?.username || student.parentId?.parentId?.toLowerCase() || (student.parentId?.fatherName || 'parent').split(' ')[0].toLowerCase(),
                               'parent_user'
                             )
                           }

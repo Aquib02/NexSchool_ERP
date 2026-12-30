@@ -2,11 +2,27 @@ import app from './app.js';
 import connectDB, { disconnectDB } from './config/db.js';
 import ENV from './config/env.js';
 import logger from './utils/logger.js';
+import { syncExistingStudentParentCredentials } from './utils/accountProvisioner.js';
 
 const startServer = async () => {
   try {
     // 1. Connect to MongoDB
     await connectDB();
+
+    // Non-blocking sync of existing student/parent login credentials to standard ID-based pattern
+    syncExistingStudentParentCredentials()
+      .then((stats) => {
+        const totalChanges =
+          stats.studentsCreated + stats.studentsUpdated + stats.parentsCreated + stats.parentsUpdated;
+        if (totalChanges > 0) {
+          logger.info(
+            `[AccountSync] Synced existing student/parent logins: ${JSON.stringify(stats)}`
+          );
+        }
+      })
+      .catch((err) => {
+        logger.warn(`[AccountSync] Credential sync skipped: ${err.message}`);
+      });
 
     // 2. Start HTTP Server
     const server = app.listen(ENV.PORT, () => {
