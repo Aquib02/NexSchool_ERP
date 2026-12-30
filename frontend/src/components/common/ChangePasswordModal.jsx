@@ -155,10 +155,10 @@ export const ChangePasswordModal = ({ isOpen, onClose }) => {
         {/* METHOD 1: EMAIL OTP */}
         {method === 'otp' && (
           <div className="space-y-4">
-            <div className="p-3 bg-indigo-50/70 border border-indigo-100 rounded-xl text-xs text-indigo-900 flex items-center justify-between gap-3">
-              <div>
+            <div className="p-3 bg-indigo-50/70 border border-indigo-100 rounded-xl text-xs text-indigo-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="min-w-0">
                 <p className="font-semibold">Registered Email</p>
-                <p className="font-mono text-[11px] text-indigo-700">{user?.email || 'No email attached'}</p>
+                <p className="font-mono text-[11px] text-indigo-700 truncate">{user?.email || 'No email attached'}</p>
               </div>
               <Button
                 type="button"
@@ -166,6 +166,7 @@ export const ChangePasswordModal = ({ isOpen, onClose }) => {
                 size="sm"
                 onClick={handleSendOtp}
                 isLoading={isSendingOtp}
+                className="self-start sm:self-auto shrink-0"
               >
                 {otpSent ? 'Resend OTP' : 'Send OTP'}
               </Button>
@@ -239,11 +240,11 @@ export const ChangePasswordModal = ({ isOpen, onClose }) => {
           />
         </div>
 
-        <div className="pt-3 flex justify-end gap-2">
-          <Button variant="secondary" onClick={onClose} disabled={isLoading}>
+        <div className="pt-3 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+          <Button variant="secondary" onClick={onClose} disabled={isLoading} className="w-full sm:w-auto">
             Cancel
           </Button>
-          <Button type="submit" variant="primary" isLoading={isLoading}>
+          <Button type="submit" variant="primary" isLoading={isLoading} className="w-full sm:w-auto">
             Update Password
           </Button>
         </div>

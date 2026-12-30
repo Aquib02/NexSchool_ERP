@@ -183,7 +183,7 @@ export const NoticesPage = () => {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"
+            className="flex-1 sm:flex-initial px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"
           >
             <option value="All">All Categories</option>
             {['General', 'Academic', 'Administrative', 'Examination', 'Holiday', 'Sports', 'Event', 'Emergency'].map(
@@ -199,7 +199,7 @@ export const NoticesPage = () => {
             <select
               value={audienceFilter}
               onChange={(e) => setAudienceFilter(e.target.value)}
-              className="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"
+              className="flex-1 sm:flex-initial px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"
             >
               <option value="All">All Audiences</option>
               <option value="Students">Students</option>
@@ -363,7 +363,7 @@ export const NoticesPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Category</label>
               <select
@@ -408,7 +408,7 @@ export const NoticesPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Attachment URL</label>
               <input

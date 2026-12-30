@@ -1218,7 +1218,7 @@ export const AcademicsPage = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-px">
+      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto no-scrollbar pb-px">
         {(isStudent
           ? [
               { id: 'timetable', label: 'My Weekly Timetable', icon: Clock },
@@ -1237,7 +1237,7 @@ export const AcademicsPage = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
                   ? 'border-indigo-600 text-indigo-600 bg-indigo-50/50'
                   : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
@@ -1253,7 +1253,7 @@ export const AcademicsPage = () => {
       {/* TAB 1: DAILY ATTENDANCE REGISTER (Faculty & Admin Only) */}
       {!isStudent && activeTab === 'attendance' && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
             <div className="flex items-center gap-3">
               <label className="text-xs font-semibold text-slate-700">Attendance Date:</label>
               <input
@@ -1264,7 +1264,7 @@ export const AcademicsPage = () => {
               />
             </div>
 
-            <div className="flex items-center gap-4 text-xs font-semibold">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-semibold">
               <span className="text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
                 Present: {presentCount}
               </span>
@@ -1276,7 +1276,7 @@ export const AcademicsPage = () => {
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" size="sm" onClick={handleMarkAllPresent}>
                 Mark All Present
               </Button>
@@ -1302,7 +1302,8 @@ export const AcademicsPage = () => {
             />
           ) : (
             <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-              <table className="w-full text-left border-collapse text-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs min-w-[560px]">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider">
                     <th className="p-3.5 font-semibold text-center w-16">Roll #</th>
@@ -1359,6 +1360,7 @@ export const AcademicsPage = () => {
                 </tbody>
               </table>
             </div>
+          </div>
           )}
         </div>
       )}
@@ -1611,7 +1613,7 @@ export const AcademicsPage = () => {
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
+                  <table className="w-full text-left border-collapse min-w-[700px]">
                     <thead>
                       <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                         <th className="py-3.5 px-4 w-20">Period</th>
@@ -1718,7 +1720,7 @@ export const AcademicsPage = () => {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-left border-collapse text-xs min-w-[800px]">
                   <thead>
                     <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                       <th className="py-3 px-4 w-28">Day</th>
@@ -2107,7 +2109,8 @@ export const AcademicsPage = () => {
                 <LoadingSpinner text="Loading exam marksheet..." />
               ) : (
                 <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-                  <table className="w-full text-left border-collapse text-xs">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs min-w-[750px]">
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider">
                         <th className="p-3.5 font-semibold text-center w-16">Roll #</th>
@@ -2197,6 +2200,7 @@ export const AcademicsPage = () => {
                     </tbody>
                   </table>
                 </div>
+              </div>
               )}
             </div>
           )}
@@ -2347,7 +2351,7 @@ export const AcademicsPage = () => {
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
+                    <table className="w-full text-left border-collapse text-xs whitespace-nowrap min-w-[700px]">
                       <thead>
                         <tr className="bg-slate-100/80 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
                           <th className="p-3 text-center w-12">Rank</th>
@@ -2536,7 +2540,7 @@ export const AcademicsPage = () => {
               className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-semibold mb-1">Due Date *</label>
               <input
@@ -2865,7 +2869,7 @@ export const AcademicsPage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
               <label className="block font-semibold text-slate-700 mb-1">Assign to Day</label>
               <select

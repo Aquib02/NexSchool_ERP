@@ -251,10 +251,10 @@ export const AdmissionsPage = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-200 gap-2">
+      <div className="flex border-b border-slate-200 gap-2 overflow-x-auto no-scrollbar pb-px">
         <button
           onClick={() => setActiveTab('applications')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-all whitespace-nowrap shrink-0 ${
             activeTab === 'applications'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -265,7 +265,7 @@ export const AdmissionsPage = () => {
         </button>
         <button
           onClick={() => setActiveTab('enquiries')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-all whitespace-nowrap shrink-0 ${
             activeTab === 'enquiries'
               ? 'border-indigo-600 text-indigo-600'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -278,7 +278,7 @@ export const AdmissionsPage = () => {
 
       {/* Filter Bar */}
       <Card className="p-4">
-        <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
           <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
             <input
@@ -302,11 +302,11 @@ export const AdmissionsPage = () => {
             )}
           </div>
 
-          <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <select
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
-              className="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white"
+              className="flex-1 sm:flex-initial px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white"
             >
               <option value="">All Classes</option>
               {classes.map((cls) => (
@@ -340,7 +340,7 @@ export const AdmissionsPage = () => {
       {!loading && activeTab === 'applications' && (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
+            <table className="w-full text-left border-collapse text-sm min-w-[850px]">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   <th className="py-3.5 px-4">Application #</th>
@@ -456,7 +456,7 @@ export const AdmissionsPage = () => {
       {!loading && activeTab === 'enquiries' && (
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
+            <table className="w-full text-left border-collapse text-sm min-w-[750px]">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   <th className="py-3.5 px-4">Enquiry #</th>
@@ -519,7 +519,7 @@ export const AdmissionsPage = () => {
         title="Record Prospective Admission Inquiry"
       >
         <form onSubmit={handleCreateEnquiry} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">
                 Candidate Name *
@@ -546,7 +546,7 @@ export const AdmissionsPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Phone *</label>
               <input
@@ -568,7 +568,7 @@ export const AdmissionsPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">
                 Target Grade / Class *
@@ -649,7 +649,7 @@ export const AdmissionsPage = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">
                   Marks Obtained *

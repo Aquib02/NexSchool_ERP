@@ -278,7 +278,7 @@ export const Topbar = ({ toggleMobileSidebar, onChangePasswordClick }) => {
 
   // Render search results content
   const renderSearchDropdown = () => (
-    <div className="absolute left-0 mt-2 w-full min-w-[340px] md:min-w-[460px] max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200/90 py-2 z-50 animate-in fade-in zoom-in-95 duration-100 max-h-[80vh] overflow-y-auto divide-y divide-slate-100">
+    <div className="absolute left-0 mt-2 w-full min-w-0 sm:min-w-[340px] md:min-w-[460px] max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200/90 py-2 z-50 animate-in fade-in zoom-in-95 duration-100 max-h-[80vh] overflow-y-auto divide-y divide-slate-100">
       {/* Header with status */}
       <div className="px-4 py-2 flex items-center justify-between text-xs text-slate-500 bg-slate-50/50">
         <span className="font-semibold text-slate-700">
@@ -708,7 +708,7 @@ export const Topbar = ({ toggleMobileSidebar, onChangePasswordClick }) => {
           </button>
 
           {sessionOpen && (
-            <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
+            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-xs sm:w-72 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
               <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-slate-800 uppercase tracking-wider">
@@ -794,7 +794,7 @@ export const Topbar = ({ toggleMobileSidebar, onChangePasswordClick }) => {
 
           {/* Notification Dropdown */}
           {notificationOpen && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
+            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-sm sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
               <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
@@ -892,7 +892,7 @@ export const Topbar = ({ toggleMobileSidebar, onChangePasswordClick }) => {
 
           {/* Dropdown Menu */}
           {dropdownOpen && (
-            <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
+            <div className="absolute right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-slate-200/80 py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
               <div className="px-4 py-2 border-b border-slate-100">
                 <p className="text-xs font-semibold text-slate-800">{user?.username}</p>
                 <p className="text-[11px] text-slate-500 truncate">{user?.email || 'No email'}</p>

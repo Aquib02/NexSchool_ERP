@@ -247,11 +247,11 @@ export const CertificatesPage = () => {
         </div>
 
         {/* Tab switch */}
-        <div className="flex p-1 bg-slate-100 rounded-xl">
+        <div className="flex p-1 bg-slate-100 rounded-xl overflow-x-auto no-scrollbar w-full sm:w-auto shrink-0">
           {!isStudent && (
             <button
               onClick={() => setActiveTab('studio')}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                 activeTab === 'studio' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -260,7 +260,7 @@ export const CertificatesPage = () => {
           )}
           <button
             onClick={() => setActiveTab('idcards')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'idcards' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -268,7 +268,7 @@ export const CertificatesPage = () => {
           </button>
           <button
             onClick={() => setActiveTab('halltickets')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'halltickets'
                 ? 'bg-white text-indigo-600 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -278,7 +278,7 @@ export const CertificatesPage = () => {
           </button>
           <button
             onClick={() => setActiveTab('verify')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'verify' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -592,26 +592,28 @@ export const CertificatesPage = () => {
 
                 <div>
                   <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Exam Schedule</h4>
-                  <table className="w-full text-left text-xs">
-                    <thead>
-                      <tr className="border-b text-slate-400 uppercase text-[10px]">
-                        <th className="pb-1.5">Date</th>
-                        <th className="pb-1.5">Subject</th>
-                        <th className="pb-1.5">Timing</th>
-                        <th className="pb-1.5">Hall & Room</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {ht.schedule?.map((item, i) => (
-                        <tr key={i}>
-                          <td className="py-2 font-medium text-slate-800">{item.date}</td>
-                          <td className="py-2 font-bold text-indigo-900">{item.subject}</td>
-                          <td className="py-2 text-slate-600">{item.time}</td>
-                          <td className="py-2 text-slate-600 font-mono text-[11px]">{item.room}</td>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs min-w-[380px]">
+                      <thead>
+                        <tr className="border-b text-slate-400 uppercase text-[10px]">
+                          <th className="pb-1.5">Date</th>
+                          <th className="pb-1.5">Subject</th>
+                          <th className="pb-1.5">Timing</th>
+                          <th className="pb-1.5">Hall & Room</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {ht.schedule?.map((item, i) => (
+                          <tr key={i}>
+                            <td className="py-2 font-medium text-slate-800">{item.date}</td>
+                            <td className="py-2 font-bold text-indigo-900">{item.subject}</td>
+                            <td className="py-2 text-slate-600">{item.time}</td>
+                            <td className="py-2 text-slate-600 font-mono text-[11px]">{item.room}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             ))}

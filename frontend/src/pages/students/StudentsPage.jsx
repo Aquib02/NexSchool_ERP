@@ -609,7 +609,7 @@ export const StudentsPage = () => {
             Central repository of enrolled students, academic placements, and parent linkages.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <Button
             variant="outline"
             size="sm"
@@ -734,7 +734,7 @@ export const StudentsPage = () => {
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full text-left border-collapse text-xs min-w-[850px]">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider">
                   <th className="p-3.5 font-semibold">Student ID</th>
@@ -862,7 +862,7 @@ export const StudentsPage = () => {
         <form onSubmit={handleCreateStudent} className="space-y-4 text-xs">
           {formStep === 1 && (
             <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">First Name *</label>
                   <input
@@ -885,7 +885,7 @@ export const StudentsPage = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">Date of Birth *</label>
                   <input
@@ -927,7 +927,7 @@ export const StudentsPage = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">Student Phone</label>
                   <input
@@ -969,7 +969,7 @@ export const StudentsPage = () => {
                 <p className="text-[10px] text-slate-400 mt-1">Select a past academic year (e.g. 2024-2025) to enroll historical records.</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">Assign Class *</label>
                   <select
@@ -1030,7 +1030,7 @@ export const StudentsPage = () => {
 
           {formStep === 3 && (
             <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">Father Name *</label>
                   <input
@@ -1053,7 +1053,7 @@ export const StudentsPage = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">Mother Name</label>
                   <input
@@ -1633,14 +1633,14 @@ export const StudentsPage = () => {
                   </span>
                   <Badge variant="primary" size="xs">STUDENT PORTAL</Badge>
                 </div>
-                <div className="bg-white p-3 rounded-xl border border-indigo-100 flex items-center justify-between">
+                <div className="bg-white p-3 rounded-xl border border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="space-y-0.5">
                     <p className="text-[11px] text-slate-400">Login Username</p>
                     <p className="font-mono font-bold text-indigo-600 text-xs">
                       {enrollmentSuccessData.credentials?.studentCredentials?.username || enrollmentSuccessData.student?.studentId?.toLowerCase()}
                     </p>
                   </div>
-                  <div className="space-y-0.5 text-right">
+                  <div className="space-y-0.5 sm:text-right">
                     <p className="text-[11px] text-slate-400">Default Password</p>
                     <p className="font-mono font-bold text-slate-700 text-xs">
                       {enrollmentSuccessData.credentials?.studentCredentials?.password ||
@@ -1658,7 +1658,7 @@ export const StudentsPage = () => {
                   </span>
                   <Badge variant="success" size="xs">PARENT PORTAL</Badge>
                 </div>
-                <div className="bg-white p-3 rounded-xl border border-emerald-100 flex items-center justify-between">
+                <div className="bg-white p-3 rounded-xl border border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="space-y-0.5">
                     <p className="text-[11px] text-slate-400">
                       {enrollmentSuccessData.student?.parentId?.fatherName ? `${enrollmentSuccessData.student.parentId.fatherName} (Username)` : 'Father Username'}
@@ -1670,7 +1670,7 @@ export const StudentsPage = () => {
                       )}
                     </p>
                   </div>
-                  <div className="space-y-0.5 text-right">
+                  <div className="space-y-0.5 sm:text-right">
                     <p className="text-[11px] text-slate-400">Default Password</p>
                     <p className="font-mono font-bold text-slate-700 text-xs">
                       {enrollmentSuccessData.credentials?.parentCredentials?.password ||

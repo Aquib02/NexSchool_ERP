@@ -384,7 +384,7 @@ export const StudentPortalPage = () => {
       </div>
 
       {/* 3. Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-1 scrollbar-none">
+      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-1 no-scrollbar">
         {[
           { id: 'overview', label: 'Today & Overview', icon: CalendarDays },
           { id: 'timetable', label: 'Class Timetable', icon: Clock },
@@ -399,7 +399,7 @@ export const StudentPortalPage = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
                   ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -826,7 +826,7 @@ export const StudentPortalPage = () => {
 
                   {/* Subject Breakdown Table */}
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full text-left text-xs min-w-[650px]">
                       <thead>
                         <tr className="border-b border-slate-200 text-slate-500">
                           <th className="pb-2 font-bold">Subject</th>
@@ -881,7 +881,7 @@ export const StudentPortalPage = () => {
 
           {feeInvoices.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-xs min-w-[700px]">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 font-bold">
                     <th className="pb-3">Invoice #</th>
@@ -946,7 +946,7 @@ export const StudentPortalPage = () => {
             </div>
           ) : attendanceHistory.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-xs min-w-[600px]">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 font-bold">
                     <th className="pb-3">Date</th>

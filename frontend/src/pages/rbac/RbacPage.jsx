@@ -288,11 +288,12 @@ export const RbacPage = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="secondary"
             size="sm"
             icon={RefreshCw}
+            className="flex-1 sm:flex-initial"
             onClick={loadData}
           >
             Refresh
@@ -301,6 +302,7 @@ export const RbacPage = () => {
             variant="outline"
             size="sm"
             icon={UserCheck}
+            className="flex-1 sm:flex-initial"
             onClick={() => setIsUserModalOpen(true)}
           >
             Create User Account
@@ -309,6 +311,7 @@ export const RbacPage = () => {
             variant="primary"
             size="sm"
             icon={Plus}
+            className="w-full sm:w-auto"
             onClick={() => setIsRoleModalOpen(true)}
           >
             Create Custom Role
@@ -392,10 +395,10 @@ export const RbacPage = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 pb-1 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-slate-200 pb-1 overflow-x-auto no-scrollbar">
         <button
           onClick={() => setActiveTab('roles')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'roles'
               ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -406,7 +409,7 @@ export const RbacPage = () => {
         </button>
         <button
           onClick={() => setActiveTab('matrix')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'matrix'
               ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -417,7 +420,7 @@ export const RbacPage = () => {
         </button>
         <button
           onClick={() => setActiveTab('users')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'users'
               ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -517,14 +520,14 @@ export const RbacPage = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 w-full md:w-auto justify-end">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto justify-end">
               <select
                 value={selectedRole?._id || ''}
                 onChange={(e) => {
                   const r = roles.find((item) => item._id === e.target.value);
                   if (r) setSelectedRole(r);
                 }}
-                className="bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full sm:w-auto bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
               >
                 {roles.map((r) => (
                   <option key={r._id} value={r._id}>
@@ -537,6 +540,7 @@ export const RbacPage = () => {
                 variant="primary"
                 size="sm"
                 icon={Check}
+                className="w-full sm:w-auto justify-center"
                 isLoading={isSavingPerms}
                 onClick={handleSavePermissions}
               >
@@ -638,7 +642,7 @@ export const RbacPage = () => {
 
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full min-w-[700px] text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider">
                     <th className="p-3.5 font-semibold">User Account</th>
@@ -763,11 +767,11 @@ export const RbacPage = () => {
             />
           </div>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
-            <Button variant="secondary" size="sm" onClick={() => setIsRoleModalOpen(false)}>
+          <div className="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-end gap-2">
+            <Button variant="secondary" size="sm" className="w-full sm:w-auto" onClick={() => setIsRoleModalOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" variant="primary" size="sm" icon={Plus}>
+            <Button type="submit" variant="primary" size="sm" className="w-full sm:w-auto" icon={Plus}>
               Create Role
             </Button>
           </div>
@@ -834,11 +838,11 @@ export const RbacPage = () => {
             </select>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
-            <Button variant="secondary" size="sm" onClick={() => setIsUserModalOpen(false)}>
+          <div className="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-end gap-2">
+            <Button variant="secondary" size="sm" className="w-full sm:w-auto" onClick={() => setIsUserModalOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" variant="primary" size="sm" icon={UserCheck}>
+            <Button type="submit" variant="primary" size="sm" className="w-full sm:w-auto" icon={UserCheck}>
               Create User
             </Button>
           </div>
@@ -896,10 +900,11 @@ export const RbacPage = () => {
             </label>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-end gap-2">
             <Button
               variant="secondary"
               size="sm"
+              className="w-full sm:w-auto"
               onClick={() => {
                 setEditUserModalOpen(false);
                 setEditingUser(null);
@@ -907,7 +912,7 @@ export const RbacPage = () => {
             >
               Cancel
             </Button>
-            <Button type="submit" variant="primary" size="sm" icon={Check}>
+            <Button type="submit" variant="primary" size="sm" className="w-full sm:w-auto" icon={Check}>
               Save Changes
             </Button>
           </div>

@@ -315,7 +315,7 @@ export const StudentDetailPage = () => {
       </div>
 
       {/* View Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-px">
+      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto no-scrollbar pb-px">
         {[
           { id: 'overview', label: 'Personal Overview', icon: User },
           { id: 'parent', label: 'Parent & Family', icon: User },
@@ -329,7 +329,7 @@ export const StudentDetailPage = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
                   ? 'border-indigo-600 text-indigo-600 bg-indigo-50/50'
                   : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
@@ -346,7 +346,7 @@ export const StudentDetailPage = () => {
       {activeTab === 'overview' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card title="Demographic Information">
-            <dl className="grid grid-cols-2 gap-4 text-xs">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
                 <dt className="text-slate-400 font-medium">Date of Birth</dt>
                 <dd className="text-slate-800 font-semibold mt-0.5">
@@ -365,7 +365,7 @@ export const StudentDetailPage = () => {
                 <dt className="text-slate-400 font-medium">Student Phone</dt>
                 <dd className="text-slate-800 font-semibold mt-0.5">{student.contact?.phone || '—'}</dd>
               </div>
-              <div className="col-span-2">
+              <div className="sm:col-span-2 col-span-1">
                 <dt className="text-slate-400 font-medium">Student Email</dt>
                 <dd className="text-slate-800 font-semibold mt-0.5">{student.contact?.email || '—'}</dd>
               </div>
@@ -550,7 +550,7 @@ export const StudentDetailPage = () => {
               </div>
 
               {/* Copy all credentials bar */}
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <div className="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <span className="text-[11px] text-slate-400">
                   Credentials can be shared directly with students and parents for sign-in.
                 </span>
@@ -566,6 +566,7 @@ export const StudentDetailPage = () => {
                     const text = `NexSchool ERP Login Credentials\n\nStudent: ${student.fullName || `${student.firstName} ${student.lastName}`}\nUsername: ${stuUser}\nPassword: ${stuPass}\nPortal: ${window.location.origin}/login\n\nFather: ${student.parentId?.fatherName || 'Parent'}\nUsername: ${parUser}\nPassword: ${parPass}\nPortal: ${window.location.origin}/login`;
                     handleCopy(text, 'all');
                   }}
+                  className="w-full sm:w-auto"
                 >
                   {copiedField === 'all' ? 'Credentials Copied!' : 'Copy All Credentials for WhatsApp/SMS'}
                 </Button>
@@ -722,13 +723,13 @@ export const StudentDetailPage = () => {
       >
         <div className="space-y-4 text-xs">
           {/* Edit section tabs */}
-          <div className="flex items-center border-b border-slate-200 gap-1 overflow-x-auto pb-px">
+          <div className="flex items-center border-b border-slate-200 gap-1 overflow-x-auto no-scrollbar pb-px">
             {editTabs.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setEditTab(t.id)}
-                className={`px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   editTab === t.id
                     ? 'border-indigo-600 text-indigo-600 bg-indigo-50/50'
                     : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
@@ -901,8 +902,8 @@ export const StudentDetailPage = () => {
           )}
 
           {/* Footer */}
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
+          <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5 justify-center sm:justify-start">
               {editTabs.map((t) => (
                 <button
                   key={t.id}
@@ -913,7 +914,7 @@ export const StudentDetailPage = () => {
                 />
               ))}
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-end gap-2.5">
               <Button type="button" variant="secondary" size="sm" onClick={() => { setIsEditModalOpen(false); setEditError(null); }}>
                 Cancel
               </Button>

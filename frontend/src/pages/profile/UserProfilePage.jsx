@@ -62,6 +62,7 @@ export const UserProfilePage = () => {
         <Button
           variant="outline"
           icon={KeyRound}
+          className="w-full sm:w-auto"
           onClick={() => setIsPasswordModalOpen(true)}
         >
           Change Password
@@ -188,11 +189,12 @@ export const UserProfilePage = () => {
             </p>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2 pt-2">
             <Button
               type="button"
               variant="secondary"
               size="md"
+              className="w-full sm:w-auto"
               onClick={() => setIsEmailModalOpen(false)}
             >
               Cancel
@@ -201,6 +203,7 @@ export const UserProfilePage = () => {
               type="submit"
               variant="primary"
               size="md"
+              className="w-full sm:w-auto"
               isLoading={isSavingEmail}
             >
               Save Email

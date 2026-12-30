@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-500 selection:text-white;
+    overflow-x: hidden;
+    min-width: 320px;
   }
 }
 
@@ -23,6 +30,45 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+/* Responsive Utilities */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Fluid responsive typography helpers */
+.text-fluid-h1 {
+  font-size: clamp(1.75rem, 4vw + 1rem, 3rem);
+  line-height: 1.15;
+}
+.text-fluid-h2 {
+  font-size: clamp(1.35rem, 2.5vw + 0.5rem, 2.25rem);
+  line-height: 1.25;
+}
+.text-fluid-h3 {
+  font-size: clamp(1.1rem, 1.8vw + 0.4rem, 1.5rem);
+  line-height: 1.35;
+}
+
+/* Touch-friendly interactive elements */
+@media (pointer: coarse) {
+  button:not(.touch-compact), 
+  [role="button"]:not(.touch-compact), 
+  input[type="button"], 
+  input[type="submit"] {
+    min-height: 38px;
+  }
 }
 
 /* On Screen: Print Mount Point is completely hidden */
