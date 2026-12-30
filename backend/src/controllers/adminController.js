@@ -33,11 +33,17 @@ export const createSession = asyncHandler(async (req, res) => {
 });
 
 export const updateSession = asyncHandler(async (req, res) => {
-  const session = await AcademicSession.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
-    runValidators: true,
-  });
+  const session = await AcademicSession.findById(req.params.id);
   if (!session) throw ApiError.notFound('Academic session not found');
+
+  const { name, startDate, endDate, status, isCurrent } = req.body;
+  if (name !== undefined) session.name = name;
+  if (startDate !== undefined) session.startDate = startDate;
+  if (endDate !== undefined) session.endDate = endDate;
+  if (status !== undefined) session.status = status;
+  if (isCurrent !== undefined) session.isCurrent = isCurrent;
+
+  await session.save();
   return ApiResponse.ok(res, session, 'Academic session updated successfully');
 });
 

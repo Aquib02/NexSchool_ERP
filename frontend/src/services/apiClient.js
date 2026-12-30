@@ -31,7 +31,18 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor: Handle 401 & standardized responses
+let isRefreshing = false;
+let failedQueue = [];
+
+const processQueue = (error, token = null) => {
+  failedQueue.forEach((prom) => {
+    if (error) prom.reject(error);
+    else prom.resolve(token);
+  });
+  failedQueue = [];
+};
+
+// Response interceptor: Handle 401 with automatic refresh & standardized responses
 apiClient.interceptors.response.use(
   (response) => {
     const payload = response.data; // Extracts { success, statusCode, message, data }
@@ -61,16 +72,57 @@ apiClient.interceptors.response.use(
     }
     return payload;
   },
-  (error) => {
-    if (error.response) {
-      // Token expired or invalid
-      if (error.response.status === 401) {
+  async (error) => {
+    const originalRequest = error.config;
+
+    if (
+      error.response?.status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !originalRequest.url?.includes('/auth/login') &&
+      !originalRequest.url?.includes('/auth/refresh')
+    ) {
+      if (isRefreshing) {
+        return new Promise((resolve, reject) => {
+          failedQueue.push({ resolve, reject });
+        }).then((newToken) => {
+          originalRequest.headers.Authorization = `Bearer ${newToken}`;
+          return apiClient(originalRequest);
+        });
+      }
+
+      originalRequest._retry = true;
+      isRefreshing = true;
+
+      try {
+        const res = await axios.post(
+          `${apiClient.defaults.baseURL}/auth/refresh`,
+          {},
+          { withCredentials: true }
+        );
+        const newToken = res.data?.data?.accessToken;
+        if (!newToken) {
+          throw new Error('Failed to refresh access token');
+        }
+
+        localStorage.setItem('token', newToken);
+        originalRequest.headers.Authorization = `Bearer ${newToken}`;
+        processQueue(null, newToken);
+        return apiClient(originalRequest);
+      } catch (refreshError) {
+        processQueue(refreshError, null);
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         if (!window.location.pathname.startsWith('/login')) {
           window.location.href = '/login?sessionExpired=true';
         }
+        return Promise.reject(refreshError.response?.data || refreshError);
+      } finally {
+        isRefreshing = false;
       }
+    }
+
+    if (error.response) {
       return Promise.reject(error.response.data || { message: 'An error occurred' });
     }
     return Promise.reject({ message: 'Network error or server unreachable' });

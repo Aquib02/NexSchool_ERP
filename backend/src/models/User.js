@@ -77,6 +77,11 @@ const userSchema = new mongoose.Schema(
       type: Date,
       select: false,
     },
+    refreshTokenHash: {
+      type: String,
+      select: false,
+      default: null,
+    },
   },
   {
     timestamps: true,

@@ -4,18 +4,23 @@ import * as authService from '../services/authService.js';
 import ENV from '../config/env.js';
 import { logAudit } from '../utils/auditLogger.js';
 
+const getRefreshCookieOptions = () => {
+  const isProd = ENV.NODE_ENV === 'production';
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
+    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+  };
+};
+
 export const login = asyncHandler(async (req, res) => {
   const { username, password } = req.body;
   try {
     const result = await authService.loginUser({ username, password });
 
     // Store refresh token in secure HTTP-only cookie
-    res.cookie('refreshToken', result.refreshToken, {
-      httpOnly: true,
-      secure: ENV.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-    });
+    res.cookie('refreshToken', result.refreshToken, getRefreshCookieOptions());
 
     req._auditLogged = true;
     // Fire-and-forget audit log so login response is not blocked by DB write latency
@@ -59,8 +64,18 @@ export const login = asyncHandler(async (req, res) => {
   }
 });
 
+export const refreshToken = asyncHandler(async (req, res) => {
+  const token = req.cookies?.refreshToken;
+  const tokens = await authService.refreshUserSession(token);
+
+  res.cookie('refreshToken', tokens.refreshToken, getRefreshCookieOptions());
+
+  return ApiResponse.ok(res, { accessToken: tokens.accessToken }, 'Token refreshed successfully');
+});
+
 export const logout = asyncHandler(async (req, res) => {
   if (req.user) {
+    await authService.revokeRefreshToken(req.user._id);
     req._auditLogged = true;
     await logAudit({
       req,
@@ -71,7 +86,8 @@ export const logout = asyncHandler(async (req, res) => {
       status: 'SUCCESS',
     });
   }
-  res.clearCookie('refreshToken');
+  const { maxAge, ...clearOptions } = getRefreshCookieOptions();
+  res.clearCookie('refreshToken', clearOptions);
   res.clearCookie('token');
   return ApiResponse.ok(res, null, 'Logged out successfully');
 });

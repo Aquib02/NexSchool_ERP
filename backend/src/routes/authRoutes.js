@@ -24,7 +24,21 @@ const loginLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+// Rate limit refresh endpoint to prevent token-refresh abuse
+const refreshLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 60,
+  message: {
+    success: false,
+    statusCode: 429,
+    message: 'Too many token refresh attempts. Please try again shortly.',
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 router.post('/login', loginLimiter, validateLoginInput, authController.login);
+router.post('/refresh', refreshLimiter, authController.refreshToken);
 router.post('/logout', authenticate, authController.logout);
 router.get('/me', authenticate, authController.getMe);
 router.put('/profile', authenticate, authController.updateProfile);

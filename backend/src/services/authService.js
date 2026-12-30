@@ -11,6 +11,8 @@ import ApiError from '../utils/ApiError.js';
 import ENV from '../config/env.js';
 import emailService from './emailService.js';
 
+const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
+
 export const generateTokens = (user) => {
   const payload = {
     id: user._id,
@@ -66,10 +68,13 @@ export const loginUser = async ({ username, password }) => {
     throw ApiError.unauthorized('Invalid username or password.');
   }
 
-  // Update last login asynchronously so it does not block the login response
-  User.updateOne({ _id: user._id }, { $set: { lastLogin: new Date() } }).catch(() => {});
-
   const tokens = generateTokens(user);
+
+  // Persist refresh token hash for rotation & reuse detection
+  await User.updateOne(
+    { _id: user._id },
+    { $set: { lastLogin: new Date(), refreshTokenHash: hashToken(tokens.refreshToken) } }
+  );
 
   // Sanitize user object for client
   const sanitizedUser = { ...user };
@@ -78,6 +83,7 @@ export const loginUser = async ({ username, password }) => {
   delete sanitizedUser.passwordResetExpires;
   delete sanitizedUser.passwordResetOtp;
   delete sanitizedUser.passwordResetOtpExpires;
+  delete sanitizedUser.refreshTokenHash;
 
   if (!sanitizedUser.studentId && user.role?.name === 'STUDENT') {
     const sDoc = await Student.findOne({ userId: user._id })
@@ -90,6 +96,48 @@ export const loginUser = async ({ username, password }) => {
   }
 
   return { user: sanitizedUser, ...tokens };
+};
+
+export const refreshUserSession = async (rawRefreshToken) => {
+  if (!rawRefreshToken) {
+    throw ApiError.unauthorized('Refresh token missing. Please log in again.');
+  }
+
+  let decoded;
+  try {
+    decoded = jwt.verify(rawRefreshToken, ENV.JWT_REFRESH_SECRET);
+  } catch (err) {
+    throw ApiError.unauthorized('Session expired or invalid. Please log in again.');
+  }
+
+  const user = await User.findById(decoded.id)
+    .populate('role', 'name')
+    .select('+refreshTokenHash')
+    .lean();
+
+  if (!user || !user.isActive) {
+    throw ApiError.unauthorized('User account is unavailable. Please log in again.');
+  }
+
+  const incomingHash = hashToken(rawRefreshToken);
+  if (!user.refreshTokenHash || user.refreshTokenHash !== incomingHash) {
+    // Possible token reuse detected: revoke stored token to force fresh login
+    await User.updateOne({ _id: user._id }, { $set: { refreshTokenHash: null } });
+    throw ApiError.unauthorized('Session invalidated. Please log in again.');
+  }
+
+  const tokens = generateTokens(user);
+  await User.updateOne(
+    { _id: user._id },
+    { $set: { refreshTokenHash: hashToken(tokens.refreshToken) } }
+  );
+
+  return tokens;
+};
+
+export const revokeRefreshToken = async (userId) => {
+  if (!userId) return;
+  await User.updateOne({ _id: userId }, { $set: { refreshTokenHash: null } });
 };
 
 export const changeUserPassword = async (userId, { currentPassword, newPassword }) => {

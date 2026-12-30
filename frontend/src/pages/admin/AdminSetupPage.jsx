@@ -68,6 +68,8 @@ export const AdminSetupPage = () => {
     isCurrent: false,
     status: 'completed',
   });
+
+  const [editingSessionId, setEditingSessionId] = useState(null);
   const [noticeForm, setNoticeForm] = useState({ title: '', content: '', category: 'General', isPinned: false });
 
   // ==================== COMPREHENSIVE CLASS CONFIGURATION MODAL STATE ====================
@@ -840,24 +842,42 @@ export const AdminSetupPage = () => {
       alert(err.message || 'Failed to publish notice');
     }
   };
+  const handleOpenEditSession = (sess) => {
+  setEditingSessionId(sess._id);
+  setSessionForm({
+    name: sess.name || '',
+    startDate: sess.startDate ? new Date(sess.startDate).toISOString().split('T')[0] : '',
+    endDate: sess.endDate ? new Date(sess.endDate).toISOString().split('T')[0] : '',
+    isCurrent: Boolean(sess.isCurrent),
+    status: sess.status || 'upcoming',
+  });
+  setModalType('session');
+};
 
   const handleCreateSession = async (e) => {
-    e.preventDefault();
-    try {
+  e.preventDefault();
+  try {
+    if (editingSessionId) {
+      await adminService.updateSession(editingSessionId, sessionForm);
+    } else {
       await adminService.createSession(sessionForm);
-      setModalType(null);
-      setSessionForm({
-        name: '',
-        startDate: '',
-        endDate: '',
-        isCurrent: false,
-        status: 'completed',
-      });
-      loadData();
-    } catch (err) {
-      alert(err.response?.data?.message || err.message || 'Failed to create session');
     }
-  };
+    setModalType(null);
+    setEditingSessionId(null);
+    setSessionForm({
+      name: '',
+      startDate: '',
+      endDate: '',
+      isCurrent: false,
+      status: 'completed',
+    });
+    loadData();
+  } catch (err) {
+    alert(err.response?.data?.message || err.message || 'Failed to save session');
+  }
+};
+
+  
 
   const handleSetCurrentSession = async (sess) => {
     try {
@@ -1096,7 +1116,16 @@ export const AdminSetupPage = () => {
                     Manage historical academic sessions (e.g. 2023-2024, 2024-2025) and active school operating years.
                   </p>
                 </div>
-                <Button variant="primary" size="sm" icon={Plus} onClick={() => setModalType('session')}>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  icon={Plus}
+                  onClick={() => {
+                    setEditingSessionId(null);
+                    setSessionForm({ name: '', startDate: '', endDate: '', isCurrent: false, status: 'completed' });
+                    setModalType('session');
+                  }}
+                >
                   Add Academic Session
                 </Button>
               </div>
@@ -1106,7 +1135,11 @@ export const AdminSetupPage = () => {
                   title="No academic sessions configured"
                   description="Add your first academic session or register past academic years."
                   actionText="Add Academic Session"
-                  onAction={() => setModalType('session')}
+                  onAction={() => {
+                    setEditingSessionId(null);
+                    setSessionForm({ name: '', startDate: '', endDate: '', isCurrent: false, status: 'completed' });
+                    setModalType('session');
+                  }}
                 />
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1153,14 +1186,22 @@ export const AdminSetupPage = () => {
                         <span className="text-slate-400 text-[11px]">
                           {sess.isCurrent ? 'Live Operational Session' : 'Historical / Past Session'}
                         </span>
-                        {!sess.isCurrent && (
+                        <div className="flex items-center gap-3">
                           <button
-                            onClick={() => handleSetCurrentSession(sess)}
-                            className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline flex items-center gap-1 cursor-pointer"
+                            onClick={() => handleOpenEditSession(sess)}
+                            className="text-xs font-semibold text-slate-600 hover:text-indigo-600 flex items-center gap-1 cursor-pointer"
                           >
-                            <Check className="w-3.5 h-3.5" /> Set as Current
+                            <Edit2 className="w-3.5 h-3.5" /> Edit
                           </button>
-                        )}
+                          {!sess.isCurrent && (
+                            <button
+                              onClick={() => handleSetCurrentSession(sess)}
+                              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline flex items-center gap-1 cursor-pointer"
+                          >
+                              <Check className="w-3.5 h-3.5" /> Set as Current
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </Card>
                   ))}
@@ -2104,8 +2145,15 @@ export const AdminSetupPage = () => {
         </form>
       </Modal>
 
-      {/* CREATE ACADEMIC SESSION MODAL */}
-      <Modal isOpen={modalType === 'session'} onClose={() => setModalType(null)} title="Add Academic Session / Year">
+      {/* CREATE / EDIT ACADEMIC SESSION MODAL */}
+      <Modal
+        isOpen={modalType === 'session'}
+        onClose={() => {
+          setModalType(null);
+          setEditingSessionId(null);
+        }}
+        title={editingSessionId ? 'Edit Academic Session / Year' : 'Add Academic Session / Year'}
+      >
         <form onSubmit={handleCreateSession} className="space-y-4 text-xs">
           <div>
             <label className="block font-semibold text-slate-700 mb-1">Academic Year Name *</label>
