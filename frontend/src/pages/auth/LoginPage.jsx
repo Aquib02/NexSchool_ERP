@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { Lock, User, AlertCircle, ArrowRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
+import apiClient from '../../services/apiClient.js';
 import Button from '../../components/common/Button.jsx';
 
 export const LoginPage = () => {
@@ -12,7 +13,13 @@ export const LoginPage = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isSlowWakeup, setIsSlowWakeup] = useState(false);
   const [error, setError] = useState('');
+
+  // Pre-warm the backend server on mount (helps mitigate Render cold-start latency)
+  useEffect(() => {
+    apiClient.get('/health').catch(() => {});
+  }, []);
 
   // Check if redirected from session expiration
   const searchParams = new URLSearchParams(location.search);
@@ -24,8 +31,15 @@ export const LoginPage = () => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
+    setIsSlowWakeup(false);
+
+    const slowTimer = setTimeout(() => {
+      setIsSlowWakeup(true);
+    }, 3000);
 
     const result = await login({ username, password });
+    clearTimeout(slowTimer);
+    setIsSlowWakeup(false);
 
     if (result.success) {
       if (result.user?.role?.name === 'STUDENT') {
@@ -121,6 +135,12 @@ export const LoginPage = () => {
         >
           Sign In to Portal <ArrowRight className="w-4 h-4 ml-1" />
         </Button>
+
+        {isLoading && isSlowWakeup && (
+          <p className="text-xs text-center text-amber-600 animate-pulse">
+            Waking up production server — first login after inactivity may take a few seconds...
+          </p>
+        )}
       </form>
 
       {/* Quick Demo Credentials Panel */}

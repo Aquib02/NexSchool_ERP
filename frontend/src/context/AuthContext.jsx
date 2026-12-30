@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import authService from '../services/authService.js';
 
 const AuthContext = createContext(null);
@@ -9,9 +9,19 @@ export const AuthProvider = ({ children }) => {
     return savedUser ? JSON.parse(savedUser) : null;
   });
   const [token, setToken] = useState(() => localStorage.getItem('token') || null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => {
+    const hasToken = !!localStorage.getItem('token');
+    const hasUser = !!localStorage.getItem('user');
+    return hasToken && !hasUser;
+  });
+  const skipNextVerifyRef = useRef(false);
 
   useEffect(() => {
+    if (skipNextVerifyRef.current) {
+      skipNextVerifyRef.current = false;
+      return;
+    }
+
     const verifySession = async () => {
       if (token) {
         try {
@@ -35,16 +45,16 @@ export const AuthProvider = ({ children }) => {
   }, [token]);
 
   const login = async (credentials) => {
-    setIsLoading(true);
     try {
       const res = await authService.login(credentials);
       if (res.success && res.data) {
         const { user: loggedInUser, accessToken } = res.data;
-        setUser(loggedInUser);
-        setToken(accessToken);
+        skipNextVerifyRef.current = true;
         localStorage.setItem('user', JSON.stringify(loggedInUser));
         localStorage.setItem('token', accessToken);
-        return { success: true };
+        setUser(loggedInUser);
+        setToken(accessToken);
+        return { success: true, user: loggedInUser };
       }
       return { success: false, message: res.message || 'Login failed' };
     } catch (error) {
@@ -52,8 +62,6 @@ export const AuthProvider = ({ children }) => {
         success: false,
         message: error.message || 'Invalid username or password',
       };
-    } finally {
-      setIsLoading(false);
     }
   };
 

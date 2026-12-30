@@ -18,7 +18,8 @@ export const login = asyncHandler(async (req, res) => {
     });
 
     req._auditLogged = true;
-    await logAudit({
+    // Fire-and-forget audit log so login response is not blocked by DB write latency
+    logAudit({
       req,
       actor: result.user,
       action: 'USER_LOGIN',
@@ -31,7 +32,7 @@ export const login = asyncHandler(async (req, res) => {
         loginTime: new Date().toISOString(),
       },
       status: 'SUCCESS',
-    });
+    }).catch(() => {});
 
     return ApiResponse.ok(
       res,
@@ -43,7 +44,7 @@ export const login = asyncHandler(async (req, res) => {
     );
   } catch (err) {
     req._auditLogged = true;
-    await logAudit({
+    logAudit({
       req,
       action: 'LOGIN_FAILED',
       resource: 'Auth',
@@ -53,7 +54,7 @@ export const login = asyncHandler(async (req, res) => {
       },
       status: 'FAILURE',
       failureReason: err.message || 'Invalid credentials',
-    });
+    }).catch(() => {});
     throw err;
   }
 });

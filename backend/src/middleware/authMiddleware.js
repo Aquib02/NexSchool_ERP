@@ -28,8 +28,7 @@ export const authenticate = async (req, res, next) => {
           path: 'permissions',
           select: 'resource action code',
         },
-      })
-      .select('+password');
+      });
 
     if (!user) {
       throw ApiError.unauthorized('User associated with this token no longer exists.');

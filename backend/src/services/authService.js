@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
 import '../models/index.js';
 import User from '../models/User.js';
 import Role from '../models/Role.js';
@@ -29,8 +30,9 @@ export const generateTokens = (user) => {
 };
 
 export const loginUser = async ({ username, password }) => {
+  const cleanIdentifier = username.trim().toLowerCase();
   const user = await User.findOne({
-    $or: [{ username: username.toLowerCase() }, { email: username.toLowerCase() }],
+    $or: [{ username: cleanIdentifier }, { email: cleanIdentifier }],
   })
     .populate({
       path: 'role',
@@ -48,7 +50,8 @@ export const loginUser = async ({ username, password }) => {
       ],
     })
     .populate('parentId')
-    .select('+password');
+    .select('+password')
+    .lean();
 
   if (!user) {
     throw ApiError.unauthorized('Invalid username or password.');
@@ -58,27 +61,29 @@ export const loginUser = async ({ username, password }) => {
     throw ApiError.forbidden('Your account has been deactivated. Please contact administration.');
   }
 
-  const isPasswordMatch = await user.comparePassword(password);
+  const isPasswordMatch = await bcrypt.compare(password, user.password);
   if (!isPasswordMatch) {
     throw ApiError.unauthorized('Invalid username or password.');
   }
 
-  // Update last login
-  user.lastLogin = new Date();
-  await user.save({ validateBeforeSave: false });
+  // Update last login asynchronously so it does not block the login response
+  User.updateOne({ _id: user._id }, { $set: { lastLogin: new Date() } }).catch(() => {});
 
   const tokens = generateTokens(user);
 
   // Sanitize user object for client
-  const sanitizedUser = user.toObject();
+  const sanitizedUser = { ...user };
   delete sanitizedUser.password;
   delete sanitizedUser.passwordResetToken;
   delete sanitizedUser.passwordResetExpires;
+  delete sanitizedUser.passwordResetOtp;
+  delete sanitizedUser.passwordResetOtpExpires;
 
-  if (!sanitizedUser.studentId && (user.role?.name === 'STUDENT')) {
+  if (!sanitizedUser.studentId && user.role?.name === 'STUDENT') {
     const sDoc = await Student.findOne({ userId: user._id })
       .populate('classId', 'name code')
-      .populate('sectionId', 'name');
+      .populate('sectionId', 'name')
+      .lean();
     if (sDoc) {
       sanitizedUser.studentId = sDoc;
     }

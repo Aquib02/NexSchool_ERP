@@ -39,7 +39,9 @@ export const connectDB = async (customUri = null) => {
 
   const isLocal = uri.includes('localhost') || uri.includes('127.0.0.1');
   const connectOptions = {
-    autoIndex: true,
+    autoIndex: ENV.NODE_ENV !== 'production',
+    maxPoolSize: 10,
+    minPoolSize: 2,
     serverSelectionTimeoutMS: isLocal ? 3000 : 15000,
   };
 
