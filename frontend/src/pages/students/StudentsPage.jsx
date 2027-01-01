@@ -610,22 +610,8 @@ export const StudentsPage = () => {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <Button
-            variant="outline"
-            size="sm"
-            icon={FileSpreadsheet}
-            onClick={() => {
-              setIsImportModalOpen(true);
-              handleClearImport();
-            }}
-          >
-            Import Students
-          </Button>
           <Button variant="outline" size="sm" icon={Download} onClick={handleExport}>
             Export CSV
-          </Button>
-          <Button variant="primary" size="sm" icon={Plus} onClick={() => setIsAddModalOpen(true)}>
-            Enroll Student
           </Button>
         </div>
       </div>
@@ -728,8 +714,6 @@ export const StudentsPage = () => {
           icon={Users}
           title="No students found"
           description="No student records match your current filter and search criteria."
-          actionText="Enroll New Student"
-          onAction={() => setIsAddModalOpen(true)}
         />
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">

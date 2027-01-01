@@ -80,6 +80,11 @@ const examSchema = new mongoose.Schema(
       enum: ['Draft', 'Scheduled', 'Ongoing', 'Completed', 'Results Published', 'Cancelled'],
       default: 'Draft',
     },
+    isActive: {
+      type: Boolean,
+      default: true,
+      index: true,
+    },
   },
   { timestamps: true }
 );

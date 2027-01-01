@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import {
   Users,
   Briefcase,
@@ -433,36 +433,6 @@ export const StaffPage = () => {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <Button
-            variant="secondary"
-            onClick={() => setIsDeptModalOpen(true)}
-            icon={<Building2 className="w-4 h-4" />}
-          >
-            + Department
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              setDesigForm({
-                title: '',
-                code: '',
-                departmentId: departments[0]?._id || '',
-                description: '',
-                codeManual: false,
-              });
-              setIsDesigModalOpen(true);
-            }}
-            icon={<Briefcase className="w-4 h-4" />}
-          >
-            + Designation
-          </Button>
-          <Button
-            variant="primary"
-            onClick={() => setIsEmployeeModalOpen(true)}
-            icon={<Plus className="w-4 h-4" />}
-          >
-            Hire Employee
-          </Button>
         </div>
       </div>
 
@@ -559,7 +529,6 @@ export const StaffPage = () => {
                     <th className="py-3.5 px-4">Designation</th>
                     <th className="py-3.5 px-4 text-right">Basic Salary</th>
                     <th className="py-3.5 px-4 text-center">Status</th>
-                    {canEditStaff && <th className="py-3.5 px-4 text-right">Actions</th>}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -598,26 +567,13 @@ export const StaffPage = () => {
                               {emp.status}
                             </Badge>
                           </td>
-                          {canEditStaff && (
-                            <td className="py-3 px-4 text-right">
-                              <Button
-                                variant="secondary"
-                                size="sm"
-                                onClick={() => handleOpenEdit(emp)}
-                                icon={<Edit2 className="w-3.5 h-3.5" />}
-                                className="text-xs font-semibold text-slate-700 hover:text-indigo-600 hover:border-indigo-300"
-                              >
-                                Edit
-                              </Button>
-                            </td>
-                          )}
                         </tr>
                       );
                     })
                   ) : (
                     <tr>
-                      <td colSpan={canEditStaff ? "7" : "6"} className="py-12 text-center text-slate-400">
-                        No employees found. Click "Hire Employee" to register staff.
+                      <td colSpan="6" className="py-12 text-center text-slate-400">
+                        No employees found.
                       </td>
                     </tr>
                   )}
@@ -854,38 +810,11 @@ export const StaffPage = () => {
             <div>
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-indigo-600" />
-                School Organizational Structure & Designations
+                School Organizational Structure &amp; Designations
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Manage institutional departments, faculty job titles, and administrative designations.
+                Institutional departments, faculty job titles, and administrative designations.
               </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => setIsDeptModalOpen(true)}
-                icon={<Building2 className="w-3.5 h-3.5" />}
-              >
-                + New Department
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => {
-                  setDesigForm({
-                    title: '',
-                    code: '',
-                    departmentId: departments[0]?._id || '',
-                    description: '',
-                    codeManual: false,
-                  });
-                  setIsDesigModalOpen(true);
-                }}
-                icon={<Plus className="w-3.5 h-3.5" />}
-              >
-                + New Designation
-              </Button>
             </div>
           </div>
 
@@ -1079,14 +1008,6 @@ export const StaffPage = () => {
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-xs font-semibold text-slate-600">Department *</label>
-                <button
-                  type="button"
-                  onClick={() => setIsDeptModalOpen(true)}
-                  className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5 cursor-pointer"
-                  title="Create a new department"
-                >
-                  <Plus className="w-3 h-3" /> Add Dept
-                </button>
               </div>
               <select
                 required
@@ -1114,23 +1035,6 @@ export const StaffPage = () => {
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-xs font-semibold text-slate-600">Designation *</label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDesigForm({
-                      title: '',
-                      code: '',
-                      departmentId: employeeForm.departmentId || (departments[0]?._id || ''),
-                      description: '',
-                      codeManual: false,
-                    });
-                    setIsDesigModalOpen(true);
-                  }}
-                  className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5 cursor-pointer"
-                  title="Define a new designation/job title"
-                >
-                  <Plus className="w-3 h-3" /> Add Designation
-                </button>
               </div>
               <select
                 required

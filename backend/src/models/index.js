@@ -57,6 +57,7 @@ import BusLiveLocation from './BusLiveLocation.js';
 import BusBoardingLog from './BusBoardingLog.js';
 import Certificate from './Certificate.js';
 import AtRiskStudent from './AtRiskStudent.js';
+import MasterConfig from './MasterConfig.js';
 
 export {
   Permission,
@@ -118,6 +119,7 @@ export {
   BusBoardingLog,
   Certificate,
   AtRiskStudent,
+  MasterConfig,
 };
 
 export default {
@@ -180,4 +182,5 @@ export default {
   BusBoardingLog,
   Certificate,
   AtRiskStudent,
+  MasterConfig,
 };

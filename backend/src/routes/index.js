@@ -25,6 +25,7 @@ import lmsRoutes from './lmsRoutes.js';
 import liveTrackingRoutes from './liveTrackingRoutes.js';
 import certificateRoutes from './certificateRoutes.js';
 import aiAnalyticsRoutes from './aiAnalyticsRoutes.js';
+import masterRoutes from './masterRoutes.js';
 import ApiResponse from '../utils/ApiResponse.js';
 
 const router = Router();
@@ -70,5 +71,6 @@ router.use('/lms', lmsRoutes);
 router.use('/live-tracking', liveTrackingRoutes);
 router.use('/certificates', certificateRoutes);
 router.use('/ai-analytics', aiAnalyticsRoutes);
+router.use('/masters', masterRoutes);
 
 export default router;

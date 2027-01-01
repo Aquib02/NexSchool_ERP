@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Bus,
   MapPin,
@@ -225,20 +226,6 @@ export const TransportPage = () => {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <Button
-            variant="secondary"
-            onClick={() => setIsRouteModalOpen(true)}
-            icon={<MapPin className="w-4 h-4" />}
-          >
-            + New Route
-          </Button>
-          <Button
-            variant="primary"
-            onClick={() => setIsVehicleModalOpen(true)}
-            icon={<Plus className="w-4 h-4" />}
-          >
-            Add Vehicle
-          </Button>
         </div>
       </div>
 

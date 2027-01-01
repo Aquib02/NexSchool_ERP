@@ -82,6 +82,19 @@ const userSchema = new mongoose.Schema(
       select: false,
       default: null,
     },
+    // Employee-wise Module Access & Granular Permission Overrides
+    useCustomAccess: {
+      type: Boolean,
+      default: false,
+    },
+    moduleAccess: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+    permissionOverrides: {
+      grant: [{ type: String, trim: true, lowercase: true }],
+      deny: [{ type: String, trim: true, lowercase: true }],
+    },
   },
   {
     timestamps: true,

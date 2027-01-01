@@ -59,6 +59,16 @@ const schoolClassSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    stream: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    medium: {
+      type: String,
+      trim: true,
+      default: 'English',
+    },
     floorNumber: {
       type: String,
       trim: true,

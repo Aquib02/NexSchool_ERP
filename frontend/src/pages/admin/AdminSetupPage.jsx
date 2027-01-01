@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import {
   School,
   Calendar,
@@ -943,27 +943,17 @@ export const AdminSetupPage = () => {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-bold text-slate-800">Classes & Assigned Sections</h3>
+                  <h3 className="text-base font-bold text-slate-800">Classes &amp; Assigned Sections</h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Click any class card to configure its sections, subjects, textbooks, class teacher, and campus floor.
+                    Overview of active classes, sections, subjects, and assigned coordinators.
                   </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                  <Button variant="primary" size="sm" icon={Plus} className="flex-1 sm:flex-initial justify-center" onClick={() => handleOpenClassConfig(null)}>
-                    Add Class
-                  </Button>
-                  <Button variant="outline" size="sm" icon={Plus} className="flex-1 sm:flex-initial justify-center" onClick={() => setModalType('section')}>
-                    Add Section
-                  </Button>
                 </div>
               </div>
 
               {classes.length === 0 ? (
                 <EmptyState
                   title="No classes created yet"
-                  description="Begin setting up the school by adding grades/classes with all curriculum details."
-                  actionText="Add First Class"
-                  onAction={() => handleOpenClassConfig(null)}
+                  description="Configure classes, sections, and subjects from Academic Master."
                 />
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -986,8 +976,7 @@ export const AdminSetupPage = () => {
                     return (
                       <Card
                         key={cls._id}
-                        onClick={() => handleOpenClassConfig(cls)}
-                        className="cursor-pointer border border-slate-200 hover:border-indigo-400 hover:shadow-xl group transition-all duration-200 transform hover:-translate-y-1 relative overflow-hidden bg-white flex flex-col justify-between"
+                        className="border border-slate-200 relative overflow-hidden bg-white flex flex-col justify-between"
                       >
                         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-600 opacity-75 group-hover:opacity-100 transition-opacity" />
 
@@ -1010,18 +999,6 @@ export const AdminSetupPage = () => {
                                 {cls.description || 'General curriculum standard'}
                               </p>
                             </div>
-
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleOpenClassConfig(cls);
-                              }}
-                              className="p-1.5 rounded-lg bg-slate-50 text-slate-400 group-hover:text-indigo-600 group-hover:bg-indigo-50 transition-colors shrink-0"
-                              title="Configure Class & All Details"
-                            >
-                              <Settings className="w-4 h-4" />
-                            </button>
                           </div>
 
                           {/* Class Coordinator / Teacher */}
@@ -1111,23 +1088,11 @@ export const AdminSetupPage = () => {
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-bold text-slate-800">Academic Sessions & Past Years</h3>
+                  <h3 className="text-base font-bold text-slate-800">Academic Sessions &amp; Past Years</h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Manage historical academic sessions (e.g. 2023-2024, 2024-2025) and active school operating years.
+                    Historical academic sessions and active school operating years.
                   </p>
                 </div>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  icon={Plus}
-                  onClick={() => {
-                    setEditingSessionId(null);
-                    setSessionForm({ name: '', startDate: '', endDate: '', isCurrent: false, status: 'completed' });
-                    setModalType('session');
-                  }}
-                >
-                  Add Academic Session
-                </Button>
               </div>
 
               {sessions.length === 0 ? (
@@ -1186,22 +1151,6 @@ export const AdminSetupPage = () => {
                         <span className="text-slate-400 text-[11px]">
                           {sess.isCurrent ? 'Live Operational Session' : 'Historical / Past Session'}
                         </span>
-                        <div className="flex items-center gap-3">
-                          <button
-                            onClick={() => handleOpenEditSession(sess)}
-                            className="text-xs font-semibold text-slate-600 hover:text-indigo-600 flex items-center gap-1 cursor-pointer"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" /> Edit
-                          </button>
-                          {!sess.isCurrent && (
-                            <button
-                              onClick={() => handleSetCurrentSession(sess)}
-                              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline flex items-center gap-1 cursor-pointer"
-                          >
-                              <Check className="w-3.5 h-3.5" /> Set as Current
-                            </button>
-                          )}
-                        </div>
                       </div>
                     </Card>
                   ))}

@@ -20,4 +20,10 @@ router.get('/users', rbacController.getUsers);
 router.post('/users', rbacController.createUser);
 router.put('/users/:id', rbacController.updateUserRole);
 
+// Employee-Wise Module Access & Granular Permission Control
+router.get('/access-catalog', rbacController.getAccessCatalog);
+router.get('/employees-access', rbacController.getEmployeesForAccess);
+router.get('/employees-access/:userId', rbacController.getEmployeeAccessConfig);
+router.put('/employees-access/:userId', rbacController.updateEmployeeAccessConfig);
+
 export default router;

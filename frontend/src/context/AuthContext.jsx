@@ -87,14 +87,97 @@ export const AuthProvider = ({ children }) => {
     return allowed.includes(user.role.name);
   };
 
+  const RESOURCE_TO_MODULE = {
+    academics: 'academic',
+    classes: 'academic',
+    sections: 'academic',
+    subjects: 'academic',
+    sessions: 'academic',
+    students: 'student',
+    admissions: 'student',
+    parents: 'student',
+    staff: 'staff',
+    payroll: 'staff',
+    departments: 'staff',
+    designations: 'staff',
+    fees: 'fee',
+    finance: 'fee',
+    expenses: 'fee',
+    exams: 'examination',
+    marks: 'examination',
+    attendance: 'attendance',
+    transport: 'transport',
+    tracking: 'transport',
+    library: 'library',
+    it: 'inventory',
+    housekeeping: 'inventory',
+    medical: 'inventory',
+    canteen: 'inventory',
+    inventory: 'inventory',
+    communication: 'communication',
+    notices: 'communication',
+    lms: 'lms',
+    homework: 'lms',
+    certificates: 'certificates',
+  };
+
+  const hasModuleAccess = (moduleKey, subModuleKey = null) => {
+    if (!user || !user.role) return false;
+    if (user.role.name === 'SUPER_ADMIN') return true;
+    if (!moduleKey) return true;
+
+    const modCfg = user.moduleAccess?.[moduleKey];
+    if (modCfg && typeof modCfg.enabled === 'boolean') {
+      if (!modCfg.enabled) return false;
+      if (subModuleKey && modCfg.subModules && typeof modCfg.subModules[subModuleKey] === 'boolean') {
+        return modCfg.subModules[subModuleKey];
+      }
+      return true;
+    }
+
+    if (user.useCustomAccess) return false;
+    return true;
+  };
+
   const hasPermission = (permissionCode) => {
     if (!user || !user.role) return false;
     if (user.role.name === 'SUPER_ADMIN') return true;
+
+    const resource = permissionCode.split(':')[0];
+    const modKey = RESOURCE_TO_MODULE[resource];
+    if (modKey && !hasModuleAccess(modKey)) {
+      return false;
+    }
+
+    if (Array.isArray(user.effectivePermissions)) {
+      return (
+        user.effectivePermissions.includes('*:*') ||
+        user.effectivePermissions.includes(permissionCode)
+      );
+    }
 
     const permissions = user.role.permissions || [];
     return permissions.some(
       (perm) => perm.code === permissionCode || perm.code === '*:*'
     );
+  };
+
+  const hasMasterAccess = (moduleKey, resource) => {
+    if (!user || !user.role) return false;
+    if (['STUDENT', 'PARENT'].includes(user.role.name)) return false;
+    if (user.role.name === 'SUPER_ADMIN') return true;
+    if (user.role.name === 'ADMINISTRATOR' && !user.useCustomAccess) return true;
+
+    if (!hasModuleAccess(moduleKey)) return false;
+
+    const effective = Array.isArray(user.effectivePermissions) ? user.effectivePermissions : [];
+    const hasExplicitMasterSubModule = user.moduleAccess?.[moduleKey]?.subModules?.master === true;
+    const hasConfigurePerm =
+      effective.includes('*:*') ||
+      effective.includes('masters:configure') ||
+      effective.includes(`${resource}:configure`);
+
+    return hasExplicitMasterSubModule || hasConfigurePerm;
   };
 
   const value = {
@@ -106,6 +189,8 @@ export const AuthProvider = ({ children }) => {
     logout,
     hasRole,
     hasPermission,
+    hasModuleAccess,
+    hasMasterAccess,
     setUser,
   };
 

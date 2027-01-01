@@ -60,6 +60,19 @@ import AIAnalyticsPage from '../pages/analytics/AIAnalyticsPage.jsx';
 
 // Roles & RBAC Management
 import RbacPage from '../pages/rbac/RbacPage.jsx';
+import EmployeeAccessPage from '../pages/rbac/EmployeeAccessPage.jsx';
+
+// Module-Wise Master Configuration Pages
+import AcademicMasterPage from '../pages/masters/AcademicMasterPage.jsx';
+import StudentMasterPage from '../pages/masters/StudentMasterPage.jsx';
+import StaffMasterPage from '../pages/masters/StaffMasterPage.jsx';
+import FeeMasterPage from '../pages/masters/FeeMasterPage.jsx';
+import ExaminationMasterPage from '../pages/masters/ExaminationMasterPage.jsx';
+import AttendanceMasterPage from '../pages/masters/AttendanceMasterPage.jsx';
+import TransportMasterPage from '../pages/masters/TransportMasterPage.jsx';
+import LibraryMasterPage from '../pages/masters/LibraryMasterPage.jsx';
+import InventoryMasterPage from '../pages/masters/InventoryMasterPage.jsx';
+import CommunicationMasterPage from '../pages/masters/CommunicationMasterPage.jsx';
 
 // Placeholder module component for upcoming phases
 const ModulePlaceholder = ({ title, phase, description }) => (
@@ -96,15 +109,8 @@ export const AppRoutes = () => {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/profile" element={<UserProfilePage />} />
 
-        {/* Phase 5: Administration Setup */}
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute allowedRoles={['SUPER_ADMIN', 'PRINCIPAL', 'ADMINISTRATOR']}>
-              <AdminSetupPage />
-            </ProtectedRoute>
-          }
-        />
+        {/* Legacy /admin setup route redirected to Academic Master */}
+        <Route path="/admin" element={<Navigate to="/masters/academic" replace />} />
 
         {/* Phase 5: Student Directory & 360 Profiles */}
         <Route
@@ -324,6 +330,98 @@ export const AppRoutes = () => {
           element={
             <ProtectedRoute requiredPermission="analytics:view">
               <AIAnalyticsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Employee-Wise Access Control */}
+        <Route
+          path="/access-control"
+          element={
+            <ProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMINISTRATOR']}>
+              <EmployeeAccessPage />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Centralized Module-Wise Master Configuration Pages (Admin or Explicitly Authorized Employees Only) */}
+        <Route
+          path="/masters/academic"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'academic', resource: 'academics' }}>
+              <AcademicMasterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters/student"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'student', resource: 'students' }}>
+              <StudentMasterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters/staff"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'staff', resource: 'staff' }}>
+              <StaffMasterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters/fee"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'fee', resource: 'fees' }}>
+              <FeeMasterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters/examination"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'examination', resource: 'exams' }}>
+              <ExaminationMasterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters/attendance"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'attendance', resource: 'attendance' }}>
+              <AttendanceMasterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters/transport"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'transport', resource: 'transport' }}>
+              <TransportMasterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters/library"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'library', resource: 'library' }}>
+              <LibraryMasterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters/inventory"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'inventory', resource: 'it' }}>
+              <InventoryMasterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters/communication"
+          element={
+            <ProtectedRoute masterConfig={{ module: 'communication', resource: 'communication' }}>
+              <CommunicationMasterPage />
             </ProtectedRoute>
           }
         />

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import {
   BookOpen,
   Bookmark,
@@ -220,15 +220,7 @@ export const LibraryPage = () => {
           </p>
         </div>
 
-        {!isStudent && (
-          <Button
-            variant="primary"
-            onClick={() => setIsBookModalOpen(true)}
-            icon={<Plus className="w-4 h-4" />}
-          >
-            Catalog New Book
-          </Button>
-        )}
+        {/* Catalog management is restricted to Library Master */}
       </div>
 
       {/* Tabs */}
@@ -370,10 +362,8 @@ export const LibraryPage = () => {
                   description={
                     isStudent
                       ? "There are currently no books cataloged in the school library."
-                      : "Add books with copies and rack locations to populate the school library."
+                      : "Add books with copies and rack locations in Library Master."
                   }
-                  actionLabel={!isStudent ? "+ Catalog First Book" : undefined}
-                  onAction={!isStudent ? () => setIsBookModalOpen(true) : undefined}
                 />
               </div>
             )}

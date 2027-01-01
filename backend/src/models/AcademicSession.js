@@ -26,6 +26,21 @@ const academicSessionSchema = new mongoose.Schema(
       enum: ['upcoming', 'active', 'completed'],
       default: 'upcoming',
     },
+    isActive: {
+      type: Boolean,
+      default: true,
+      index: true,
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
+    updatedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
   },
   { timestamps: true }
 );

@@ -2,6 +2,11 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import ApiError from '../utils/ApiError.js';
 import ENV from '../config/env.js';
+import {
+  isModuleEnabledForUser,
+  isSubModuleEnabledForUser,
+  userHasEffectivePermission,
+} from '../config/accessCatalog.js';
 
 export const authenticate = async (req, res, next) => {
   try {
@@ -70,28 +75,44 @@ export const authorizeRoles = (...allowedRoles) => {
   };
 };
 
+export const checkModuleAccess = (moduleKey, subModuleKey = null) => {
+  return (req, res, next) => {
+    if (!req.user || !req.user.role) {
+      return next(ApiError.unauthorized('User not authenticated'));
+    }
+
+    if (req.user.role.name === 'SUPER_ADMIN') {
+      return next();
+    }
+
+    if (!isModuleEnabledForUser(req.user, moduleKey)) {
+      return next(
+        ApiError.forbidden(`Access denied. Module '${moduleKey}' is disabled for your account.`)
+      );
+    }
+
+    if (subModuleKey && !isSubModuleEnabledForUser(req.user, moduleKey, subModuleKey)) {
+      return next(
+        ApiError.forbidden(
+          `Access denied. Sub-module '${subModuleKey}' in '${moduleKey}' is disabled for your account.`
+        )
+      );
+    }
+
+    next();
+  };
+};
+
 export const checkPermission = (requiredPermission) => {
   return (req, res, next) => {
     if (!req.user || !req.user.role) {
       return next(ApiError.unauthorized('User not authenticated'));
     }
 
-    const userRole = req.user.role.name;
-
-    // Super Admin bypasses all checks
-    if (userRole === 'SUPER_ADMIN') {
-      return next();
-    }
-
-    const permissions = req.user.role.permissions || [];
-    const hasPermission = permissions.some(
-      (perm) => perm.code === requiredPermission || perm.code === '*:*'
-    );
-
-    if (!hasPermission) {
+    if (!userHasEffectivePermission(req.user, requiredPermission)) {
       return next(
         ApiError.forbidden(
-          `Permission denied. You require permission '${requiredPermission}' to access this resource.`
+          `Permission denied. You require permission '${requiredPermission}' and active module access.`
         )
       );
     }
@@ -103,6 +124,6 @@ export const checkPermission = (requiredPermission) => {
 export default {
   authenticate,
   authorizeRoles,
+  checkModuleAccess,
   checkPermission,
-  
 };

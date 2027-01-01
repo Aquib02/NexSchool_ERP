@@ -10,6 +10,7 @@ import Parent from '../models/Parent.js';
 import ApiError from '../utils/ApiError.js';
 import ENV from '../config/env.js';
 import emailService from './emailService.js';
+import { resolveEffectivePermissions } from '../config/accessCatalog.js';
 
 const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
 
@@ -84,6 +85,7 @@ export const loginUser = async ({ username, password }) => {
   delete sanitizedUser.passwordResetOtp;
   delete sanitizedUser.passwordResetOtpExpires;
   delete sanitizedUser.refreshTokenHash;
+  sanitizedUser.effectivePermissions = resolveEffectivePermissions(user);
 
   if (!sanitizedUser.studentId && user.role?.name === 'STUDENT') {
     const sDoc = await Student.findOne({ userId: user._id })
@@ -295,6 +297,7 @@ export const getUserProfile = async (userId) => {
   }
 
   const userObj = user.toObject();
+  userObj.effectivePermissions = resolveEffectivePermissions(userObj);
   if (!userObj.studentId && user.role?.name === 'STUDENT') {
     const sDoc = await Student.findOne({ userId: user._id })
       .populate('classId', 'name code')

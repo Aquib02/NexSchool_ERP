@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import {
   DollarSign,
   CreditCard,
@@ -594,13 +594,6 @@ export const FinancePage = () => {
         <div className="flex flex-wrap items-center gap-2.5">
           <Button
             variant="secondary"
-            onClick={() => setIsStructureModalOpen(true)}
-            icon={<Layers className="w-4 h-4" />}
-          >
-            + Fee Structure
-          </Button>
-          <Button
-            variant="secondary"
             onClick={() => handleOpenGenerateInvoiceModal()}
             icon={<FileText className="w-4 h-4" />}
           >
@@ -1057,9 +1050,7 @@ export const FinancePage = () => {
               <div className="col-span-3">
                 <EmptyState
                   title="No Fee Structures Defined"
-                  description="Create your first fee structure to define tuition, labs, and activity fees per grade."
-                  actionLabel="+ Create Fee Structure"
-                  onAction={() => setIsStructureModalOpen(true)}
+                  description="Configure your fee structures, fee heads, and fine rules in Fee Master."
                 />
               </div>
             )}
@@ -1941,17 +1932,7 @@ export const FinancePage = () => {
             </div>
             <div className="flex justify-end gap-2.5 pt-2">
               <Button variant="secondary" onClick={() => setIsGenerateInvoiceModalOpen(false)}>
-                Cancel
-              </Button>
-              <Button
-                variant="primary"
-                onClick={() => {
-                  setIsGenerateInvoiceModalOpen(false);
-                  setIsStructureModalOpen(true);
-                }}
-                icon={<Layers className="w-4 h-4" />}
-              >
-                + Create Fee Structure
+                Close
               </Button>
             </div>
           </div>

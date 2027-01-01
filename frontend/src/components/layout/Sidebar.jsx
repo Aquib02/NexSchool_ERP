@@ -34,7 +34,7 @@ import {
 import { useAuth } from '../../context/AuthContext.jsx';
 
 export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSidebar }) => {
-  const { user, hasPermission, hasRole } = useAuth();
+  const { user, hasPermission, hasRole, hasModuleAccess, hasMasterAccess } = useAuth();
   const location = useLocation();
 
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -85,6 +85,12 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
           path: '/certificates',
           icon: Award,
           show: hasPermission('certificates:view'),
+        },
+        {
+          name: 'AI Analytics & Copilot',
+          path: '/ai-analytics',
+          icon: Brain,
+          show: hasPermission('analytics:view'),
         },
       ],
     },
@@ -233,16 +239,70 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
       ],
     },
     {
-      id: 'admin',
-      name: 'Administration & Security',
-      icon: Shield,
-      description: 'System setup, RBAC, AI & logs',
+      id: 'masters',
+      name: 'Master Configurations',
+      icon: Layers,
+      description: 'Module-wise master setups & access control',
       subModules: [
         {
-          name: 'Institution Setup',
-          path: '/admin',
-          icon: Settings,
-          show: hasRole(['SUPER_ADMIN', 'PRINCIPAL', 'ADMINISTRATOR']),
+          name: 'Academic Master',
+          path: '/masters/academic',
+          icon: GraduationCap,
+          show: hasMasterAccess('academic', 'academics'),
+        },
+        {
+          name: 'Student Master',
+          path: '/masters/student',
+          icon: Users,
+          show: hasMasterAccess('student', 'students'),
+        },
+        {
+          name: 'Staff Master',
+          path: '/masters/staff',
+          icon: UserCheck,
+          show: hasMasterAccess('staff', 'staff'),
+        },
+        {
+          name: 'Fee Master',
+          path: '/masters/fee',
+          icon: CreditCard,
+          show: hasMasterAccess('fee', 'fees'),
+        },
+        {
+          name: 'Examination Master',
+          path: '/masters/examination',
+          icon: Award,
+          show: hasMasterAccess('examination', 'exams'),
+        },
+        {
+          name: 'Attendance Master',
+          path: '/masters/attendance',
+          icon: FileCheck,
+          show: hasMasterAccess('attendance', 'attendance'),
+        },
+        {
+          name: 'Transport Master',
+          path: '/masters/transport',
+          icon: Bus,
+          show: hasMasterAccess('transport', 'transport'),
+        },
+        {
+          name: 'Library Master',
+          path: '/masters/library',
+          icon: BookOpen,
+          show: hasMasterAccess('library', 'library'),
+        },
+        {
+          name: 'Inventory Master',
+          path: '/masters/inventory',
+          icon: Laptop,
+          show: hasMasterAccess('inventory', 'it'),
+        },
+        {
+          name: 'Communication Master',
+          path: '/masters/communication',
+          icon: MessageSquare,
+          show: hasMasterAccess('communication', 'communication'),
         },
         {
           name: 'Roles & RBAC',
@@ -251,20 +311,20 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
           show: hasRole(['SUPER_ADMIN', 'ADMINISTRATOR']),
         },
         {
-          name: 'AI Analytics & Copilot',
-          path: '/ai-analytics',
-          icon: Brain,
-          show: hasPermission('analytics:view'),
+          name: 'Employee Access Control',
+          path: '/access-control',
+          icon: ShieldCheck,
+          show: hasRole(['SUPER_ADMIN', 'ADMINISTRATOR']),
         },
         {
           name: 'System Audit Logs',
           path: '/audit-logs',
           icon: FileText,
-          show: hasRole(['SUPER_ADMIN', 'ADMIN', 'PRINCIPAL']) || hasPermission('audit:view'),
+          show: hasRole(['SUPER_ADMIN', 'ADMINISTRATOR', 'PRINCIPAL']) || hasPermission('audit:view'),
         },
       ],
     },
-  ], [hasPermission, hasRole, isStudent, isParent]);
+  ], [hasPermission, hasRole, hasModuleAccess, hasMasterAccess, isStudent, isParent]);
 
   // Accordion open/close state for parent modules
   const [openModules, setOpenModules] = useState(() => {
