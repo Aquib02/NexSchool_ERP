@@ -247,7 +247,7 @@ export const AppRoutes = () => {
         <Route
           path="/rbac"
           element={
-            <ProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMINISTRATOR']}>
+            <ProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMINISTRATOR', 'ADMIN', 'PRINCIPAL']}>
               <RbacPage />
             </ProtectedRoute>
           }
@@ -338,7 +338,7 @@ export const AppRoutes = () => {
         <Route
           path="/access-control"
           element={
-            <ProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMINISTRATOR']}>
+            <ProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMINISTRATOR', 'ADMIN', 'PRINCIPAL']}>
               <EmployeeAccessPage />
             </ProtectedRoute>
           }

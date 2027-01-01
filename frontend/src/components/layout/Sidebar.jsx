@@ -308,13 +308,13 @@ export const Sidebar = ({ isOpen, isCollapsed, toggleCollapse, closeMobileSideba
           name: 'Roles & RBAC',
           path: '/rbac',
           icon: Shield,
-          show: hasRole(['SUPER_ADMIN', 'ADMINISTRATOR']),
+          show: hasRole(['SUPER_ADMIN', 'ADMINISTRATOR', 'ADMIN', 'PRINCIPAL']),
         },
         {
           name: 'Employee Access Control',
           path: '/access-control',
           icon: ShieldCheck,
-          show: hasRole(['SUPER_ADMIN', 'ADMINISTRATOR']),
+          show: hasRole(['SUPER_ADMIN', 'ADMINISTRATOR', 'ADMIN', 'PRINCIPAL']),
         },
         {
           name: 'System Audit Logs',

@@ -46,8 +46,8 @@ const enforceModuleAction = (action) => (req, res, next) => {
   const mod = String(req.params.module || '').toLowerCase();
   const resource = MODULE_RESOURCE_MAP[mod] || mod;
 
-  // Administrator (without custom deny overrides) has full Master Configuration access
-  if (roleName === 'ADMINISTRATOR' && !req.user?.useCustomAccess) {
+  // Admin / Principal (without custom deny overrides) has full Master Configuration access
+  if (['ADMINISTRATOR', 'ADMIN', 'PRINCIPAL'].includes(roleName) && !req.user?.useCustomAccess) {
     return next();
   }
 

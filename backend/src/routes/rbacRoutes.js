@@ -4,9 +4,9 @@ import { authenticate, authorizeRoles } from '../middleware/authMiddleware.js';
 
 const router = Router();
 
-// All RBAC endpoints require authentication and Super Admin / Administrator role
+// All RBAC endpoints require authentication and Super Admin / Administrator / Principal role
 router.use(authenticate);
-router.use(authorizeRoles('SUPER_ADMIN', 'ADMINISTRATOR'));
+router.use(authorizeRoles('SUPER_ADMIN', 'ADMINISTRATOR', 'ADMIN', 'PRINCIPAL'));
 
 router.get('/roles', rbacController.getRoles);
 router.get('/roles/:id', rbacController.getRoleById);

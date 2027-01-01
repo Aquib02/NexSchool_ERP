@@ -166,7 +166,9 @@ export const AuthProvider = ({ children }) => {
     if (!user || !user.role) return false;
     if (['STUDENT', 'PARENT'].includes(user.role.name)) return false;
     if (user.role.name === 'SUPER_ADMIN') return true;
-    if (user.role.name === 'ADMINISTRATOR' && !user.useCustomAccess) return true;
+    if (['ADMINISTRATOR', 'ADMIN', 'PRINCIPAL'].includes(user.role.name) && !user.useCustomAccess) {
+      return true;
+    }
 
     if (!hasModuleAccess(moduleKey)) return false;
 
